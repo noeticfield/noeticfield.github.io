@@ -1,5 +1,137 @@
 [
   {
+    "id": "openalex:W7233556898",
+    "doi": "10.1177/00302228261518480",
+    "title": "Near-Death Experiences and Near-death-like Experiences: A Comparative Synthesis and Implications for Their Interpretation",
+    "authors": "Patrizio Emmanuele Tressoldi",
+    "journal": "OMEGA - Journal of Death and Dying",
+    "publishedAt": "2026-12-18",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.1177/00302228261518480",
+    "pdfUrl": "https://doi.org/10.1177/00302228261518480",
+    "openAccess": true,
+    "abstract": "Near-death experiences (NDEs) are usually reported after life-threatening or perceived life-threatening events, but phenomenologically similar near-death-like (NDE-like) experiences also arise without life threat, including during syncope, meditation, hypnosis, and psychedelic states. Treating…",
+    "topics": [
+      "NDE"
+    ]
+  },
+  {
+    "id": "openalex:W7252716589",
+    "doi": "10.31275/20264100",
+    "title": "On the Banks of the River Styx: New Perspectives on Terminal Lucidity and Other Near-Death Phenomena",
+    "authors": "Janice Miner Holden",
+    "journal": "Journal of Scientific Exploration",
+    "publishedAt": "2026-12-17",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.31275/20264100",
+    "pdfUrl": "https://journalofscientificexploration.org/index.php/jse/article/download/4100/2685",
+    "openAccess": true,
+    "abstract": "",
+    "topics": [
+      "NDE"
+    ]
+  },
+  {
+    "id": "openalex:W7252727213",
+    "doi": "10.5281/zenodo.25339017",
+    "title": "Consciousness Without Measurable Brain Activity and The Observer in Superposition: Consciousness as Chronology Protection and the Double-Slit as Technology — A Combined Treatise",
+    "authors": "Robert Aaron Tseglin",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-17",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25339017",
+    "pdfUrl": "https://zenodo.org/records/25339018/files/Combined_Treatise___Consciousness_Without_Measurable_Brain_Activity_and_Observer_in_Superposition___In_Honor_of_Nate_Levi_Tseglin.pdf",
+    "openAccess": true,
+    "abstract": "This combined treatise presents two papers as one unified work, authored by Robert Aaron Tseglin, in honor and loving memory of his brother, Nate Levi Tseglin. PAPER 1 — Consciousness Without Measurable Brain Activity:Materialist models posit consciousness is entirely produced by brain activity,…",
+    "topics": [
+      "NDE",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7252544368",
+    "doi": "10.5281/zenodo.25309133",
+    "title": "Macachor Research Corpus · Audit of Recent DOI Submissions · Correspondence and Compounding Threads",
+    "authors": "Christopher Macachor",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-17",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25309133",
+    "pdfUrl": "https://doi.org/10.5281/zenodo.25309133",
+    "openAccess": true,
+    "abstract": "Macachor Research Corpus · Audit of Recent DOI Submissions · Correspondence and Compounding Threads 16 December 2026Christopher Macachor · Macachor Scalar Research · ORCID 0009-0008-0100-2856Publication DOI: 10.5281/zenodo.25309134Macachor Research Corpus:…",
+    "topics": [
+      "Non-Locality",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "arxiv:2612.26452",
+    "doi": null,
+    "title": "When does an integrated system have a feedforward twin? Noise, size and the location of integration in integrated information theory",
+    "authors": "José R. Portillo, Fernando Soler-Toscano",
+    "journal": "arXiv Preprint",
+    "publishedAt": "2026-12-16",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.26452",
+    "pdfUrl": "https://arxiv.org/pdf/2612.26452.pdf",
+    "openAccess": true,
+    "abstract": "Integrated information theory holds that what a system computes does not settle whether it is conscious: a recurrent, integrated system and a feedforward system with the same behaviour can differ in consciousness. The unfolding argument turns this into an objection. Both rely on functionally…",
+    "topics": [
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7252543166",
+    "doi": "10.3389/fpsyg.2026.1987460",
+    "title": "Between possibility and actuality: a quantum-phenomenological account of selfhood",
+    "authors": "Saranya T.S",
+    "journal": "Frontiers in Psychology",
+    "publishedAt": "2026-12-16",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.3389/fpsyg.2026.1987460",
+    "pdfUrl": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1987460/pdf",
+    "openAccess": true,
+    "abstract": "Selfhood has frequently been conceived as a fairly stable and cohesive identity; but practical experience implies the opposite – that the “I” is constantly evolving and changing. In this conceptual paper, a quantum-phenomenological theory of selfhood is developed by employing some quantum ideas as…",
+    "topics": [
+      "Quantum Mind",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7251711322",
+    "doi": "10.5281/zenodo.25183602",
+    "title": "Microtubules Without the Quantum Layer: A classical, testable account of the microtubule–gamma relation, and the burden it places on Orchestrated Objective Reduction",
+    "authors": "Tal Zisckind",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-14",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25183602",
+    "pdfUrl": "https://zenodo.org/records/25183603/files/microtubules.pdf",
+    "openAccess": true,
+    "abstract": "The claim that microtubules matter for consciousness has long been bundled with the claim that they compute quantum mechanically (Orch OR). This paper separates the two. It sets out a classical chain from tissue stiffness through Piezo1, RhoA/ROCK and tau to microtubule state, GABA-A receptor…",
+    "topics": [
+      "Quantum Mind",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7252286969",
+    "doi": "10.5281/zenodo.25183709",
+    "title": "What Survives When the Thesis Fails: Sorting a research program's results by whether they depend on its conclusion",
+    "authors": "Tal Zisckind",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-14",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25183709",
+    "pdfUrl": "https://zenodo.org/records/25183710/files/the_machinery_survives.pdf",
+    "openAccess": true,
+    "abstract": "When a research program's central thesis fails, some of its technical results may remain valid without it. This paper calls a result \"surviving\" if it stays correct and statable without the thesis, which does not mean anyone has adopted it. Survival is decided by dependence: whether the result's…",
+    "topics": [
+      "Quantum Mind"
+    ]
+  },
+  {
     "id": "openalex:W7251165064",
     "doi": "10.5281/zenodo.25149674",
     "title": "Mathematical Derivation, Dimensional Consistency, and Relativistic Extension of the Unified Quantum Consciousness Constant (Ω_C)",
@@ -251,6 +383,38 @@
     "topics": [
       "Quantum Mind",
       "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "pubmed:43210427",
+    "doi": "10.1002/alz71968_003992",
+    "title": "Abstract Supplement: Dementia Care and Psychosocial Factors",
+    "authors": "Norton L, Kim A, Naci L",
+    "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+    "publishedAt": "2026-12-01",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43210427/",
+    "pdfUrl": null,
+    "openAccess": false,
+    "abstract": "Episodes of unexpected lucidity, often termed terminal lucidity, paradoxical lucidity, or lucid episodes, have been reported in individuals with severe dementia and in those near the end of life. These events remain poorly understood and raise important clinical and ethical questions. The objective…",
+    "topics": [
+      "NDE"
+    ]
+  },
+  {
+    "id": "openalex:W7252861690",
+    "doi": "10.1002/alz71968_003992",
+    "title": "Lucidity Episodes in Severe Dementia and at End of Life: A Scoping Review",
+    "authors": "Loretta E. Norton, Anna Kim, Lorina Naçi",
+    "journal": "Alzheimer's & Dementia",
+    "publishedAt": "2026-12-01",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.1002/alz71968_003992",
+    "pdfUrl": "https://doi.org/10.1002/alz71968_003992",
+    "openAccess": true,
+    "abstract": "Background Episodes of unexpected lucidity, often termed terminal lucidity, paradoxical lucidity, or lucid episodes, have been reported in individuals with severe dementia and in those near the end of life. These events remain poorly understood and raise important clinical and ethical questions.…",
+    "topics": [
+      "NDE"
     ]
   },
   {

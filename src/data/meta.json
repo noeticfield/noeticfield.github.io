@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-15T07:58:35.941Z",
-  "articleCount": 103,
-  "videoCount": 30,
+  "lastUpdated": "2026-12-19T10:23:15.065Z",
+  "articleCount": 113,
+  "videoCount": 33,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -13,41 +13,41 @@
     },
     "OpenAlex": {
       "ok": true,
-      "fetched": 22
+      "fetched": 24
     },
     "YouTube": {
       "ok": true,
-      "fetched": 0,
+      "fetched": 26,
       "channels": [
         {
           "channel": "IANDS",
-          "ok": false,
-          "error": "HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCC9YP9YcX9JWwCjA_8tZYng"
+          "ok": true,
+          "count": 8
         },
         {
           "channel": "Essentia Foundation",
-          "ok": false,
-          "error": "HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCHKZdDf09_8vVHm102fu0sg"
+          "ok": true,
+          "count": 15
         },
         {
           "channel": "Closer To Truth",
-          "ok": false,
-          "error": "HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCl9StMQ79LtEvlrskzjoYbQ"
+          "ok": true,
+          "count": 2
         },
         {
           "channel": "New Thinking Allowed",
-          "ok": false,
-          "error": "HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCFk448YbGITLnzplK7jwNcw"
+          "ok": true,
+          "count": 1
         },
         {
           "channel": "Theories of Everything",
-          "ok": false,
-          "error": "HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCdWIQh9DGG6uhJk8eyIFl1w"
+          "ok": true,
+          "count": 0
         },
         {
           "channel": "The Diary Of A CEO",
-          "ok": false,
-          "error": "HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCGq-a57w-aPwyi3pW7XLiHw"
+          "ok": true,
+          "count": 0
         }
       ]
     }
