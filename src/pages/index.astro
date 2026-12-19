@@ -520,12 +520,17 @@ const pillars = [
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 540px) {
     .monograph-card {
       grid-template-columns: 1fr;
     }
     .monograph-cover {
-      width: 120px;
+      width: 156px;
+      margin-inline: auto;
+    }
+    .monograph-actions .monograph-btn {
+      flex: 1 1 130px;
+      justify-content: center;
     }
   }
 

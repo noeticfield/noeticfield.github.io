@@ -294,21 +294,38 @@ import author from '../data/author.json';
       grid-template-columns: 1fr;
     }
     .author-avatar-frame {
-      width: 112px;
-      height: 112px;
+      width: 136px;
+      height: 136px;
+      margin-inline: auto;
+    }
+    .author-kicker-row {
+      justify-content: center;
+    }
+    .author-name,
+    .author-role {
+      text-align: center;
+    }
+    .author-books-head {
+      justify-content: center;
+      text-align: center;
     }
     .author-books-grid {
       grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 440px) {
+  @media (max-width: 540px) {
     .author-book-card {
       grid-template-columns: 1fr;
     }
     .author-book-cover {
-      width: 112px;
-      height: 179px;
+      width: 156px;
+      height: 250px;
+      margin-inline: auto;
+    }
+    .author-book-actions .btn {
+      flex: 1 1 130px;
+      justify-content: center;
     }
   }
 </style>

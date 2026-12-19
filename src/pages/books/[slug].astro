@@ -542,6 +542,17 @@ const breadcrumbSchema = {
   }
 
   @media (max-width: 600px) {
+    .book-hero-card {
+      justify-items: stretch;
+    }
+    .book-hero-cover {
+      width: 185px;
+      margin-inline: auto;
+    }
+    .book-hero-actions .btn {
+      flex: 1 1 140px;
+      justify-content: center;
+    }
     .toc-groups {
       grid-template-columns: 1fr;
     }
@@ -553,7 +564,12 @@ const breadcrumbSchema = {
       grid-template-columns: 1fr;
     }
     .companion-cover {
-      width: 112px;
+      width: 140px;
+      margin-inline: auto;
+    }
+    .companion-actions .btn {
+      flex: 1 1 130px;
+      justify-content: center;
     }
   }
 </style>
