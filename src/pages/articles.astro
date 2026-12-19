@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import articles from '../data/articles.json';
+
+const topics = ['All', 'NDE', 'Quantum Mind', 'Non-Locality', 'Neuroscience & Philosophy'];
+const sources = ['All', 'PubMed', 'arXiv', 'OpenAlex'];
+---
+
+<BaseLayout
+  title="Research & Preprints — Noetic Field"
+  description="Automated feed of peer-reviewed studies and physics preprints on near-death experiences, quantum consciousness, Orch-OR, and non-local mind."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow">Automated Open-Science Feed</span>
+      <h1>Research &amp; Preprints</h1>
+      <p class="page-hero-lead">
+        Peer-reviewed medical literature from PubMed, theoretical physics preprints from arXiv, and open scholarly records from OpenAlex—updated daily from open academic repositories.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card toolbar">
+        <div class="toolbar-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="article-search"
+              placeholder="Search titles, authors, journals, keywords..."
+              aria-label="Search articles"
+            />
+          </div>
+
+          <div class="toolbar-right">
+            <select id="source-select" class="select-control" aria-label="Filter by repository source">
+              {sources.map((src) => (
+                <option value={src}>{src === 'All' ? 'Source: All Repositories' : `Source: ${src}`}</option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              id="oa-toggle"
+              class="pill"
+              aria-pressed="false"
+            >
+              Open Access Only
+            </button>
+
+            <span class="results-meta" id="article-count">
+              Showing {articles.length} of {articles.length}
+            </span>
+          </div>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Filter by topic">
+          {topics.map((topic, idx) => (
+            <button
+              type="button"
+              class="pill"
+              data-topic-pill={topic}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid-3" id="articles-grid">
+        {articles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+
+      <div class="card empty-state" id="articles-empty" hidden>
+        <p>No studies matched your current filters.</p>
+        <button type="button" class="btn btn-ghost" id="reset-article-filters" style="margin-top: 1rem;">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('article-search') as HTMLInputElement | null;
+  const sourceSelect = document.getElementById('source-select') as HTMLSelectElement | null;
+  const oaToggle = document.getElementById('oa-toggle') as HTMLButtonElement | null;
+  const topicPills = document.querySelectorAll<HTMLButtonElement>('[data-topic-pill]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#articles-grid [data-filter-item]'));
+  const countEl = document.getElementById('article-count');
+  const emptyEl = document.getElementById('articles-empty');
+  const resetBtn = document.getElementById('reset-article-filters');
+
+  let activeTopic = 'All';
+  let oaOnly = false;
+
+  const params = new URLSearchParams(window.location.search);
+  const initialTopic = params.get('topic');
+  if (initialTopic) {
+    const matched = Array.from(topicPills).find(
+      (btn) => btn.dataset.topicPill?.toLowerCase() === initialTopic.toLowerCase()
+    );
+    if (matched?.dataset.topicPill) {
+      activeTopic = matched.dataset.topicPill;
+    }
+  }
+
+  function syncTopicPills() {
+    topicPills.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.topicPill === activeTopic));
+    });
+  }
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const source = sourceSelect?.value || 'All';
+    let visible = 0;
+
+    for (const card of cards) {
+      const topics = (card.dataset.topics || '').split('|');
+      const cardSource = card.dataset.source || '';
+      const isOa = card.dataset.oa === 'true';
+      const searchBlob = card.dataset.search || '';
+
+      const matchesTopic = activeTopic === 'All' || topics.includes(activeTopic);
+      const matchesSource = source === 'All' || cardSource === source;
+      const matchesOa = !oaOnly || isOa;
+      const matchesQuery = !query || searchBlob.includes(query);
+
+      const show = matchesTopic && matchesSource && matchesOa && matchesQuery;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+
+    if (countEl) {
+      countEl.textContent = `Showing ${visible} of ${cards.length}`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
+  }
+
+  topicPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTopic = btn.dataset.topicPill || 'All';
+      syncTopicPills();
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+  sourceSelect?.addEventListener('change', applyFilters);
+  oaToggle?.addEventListener('click', () => {
+    oaOnly = !oaOnly;
+    oaToggle.setAttribute('aria-pressed', String(oaOnly));
+    applyFilters();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeTopic = 'All';
+    oaOnly = false;
+    if (searchInput) searchInput.value = '';
+    if (sourceSelect) sourceSelect.value = 'All';
+    if (oaToggle) oaToggle.setAttribute('aria-pressed', 'false');
+    syncTopicPills();
+    applyFilters();
+  });
+
+  syncTopicPills();
+  applyFilters();
+</script>

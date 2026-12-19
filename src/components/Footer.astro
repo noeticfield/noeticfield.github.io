@@ -1,0 +1,92 @@
+---
+import meta from '../data/meta.json';
+
+const updatedDate = meta?.lastUpdated
+  ? new Date(meta.lastUpdated).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    })
+  : 'Pending sync';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">Noetic Field — Consciousness, NDE &amp; Quantum Reality</p>
+      <p class="footer-note">
+        An independent open-science observatory indexing peer-reviewed studies, preprints, recorded lectures,
+        and foundational literature on near-death experiences, quantum mind hypotheses, and non-local consciousness.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="/articles">Articles</a>
+      <a href="/videos">Videos</a>
+      <a href="/library">Library</a>
+      <a href="/library/#organizations">Research Links</a>
+      <a href="/guides">Guides &amp; FAQ</a>
+      <a href="/about">About &amp; Author</a>
+      <a href="/contact/">Contact</a>
+      <a href="/rss.xml">RSS Feed</a>
+    </div>
+
+    <div class="footer-meta">
+      <span>Updated: {updatedDate}</span>
+      <span>•</span>
+      <span data-season-display>Seasonal Edition</span>
+      <span>•</span>
+      <span>Independent Open-Science Project</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-note {
+    max-width: 72ch;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-primary);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,250 @@
+---
+export interface VideoItem {
+  id: string;
+  title: string;
+  channel: string;
+  channelId: string;
+  publishedAt: string;
+  url: string;
+  thumbnail: string;
+  description?: string;
+  topics: string[];
+}
+
+interface Props {
+  video: VideoItem;
+}
+
+const { video } = Astro.props;
+
+const formattedDate = video.publishedAt
+  ? new Date(`${video.publishedAt}T00:00:00Z`).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    })
+  : '';
+
+const searchBlob = [video.title, video.channel, video.description || '', ...(video.topics || [])]
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  class="card video-card"
+  data-filter-item
+  data-topics={(video.topics || []).join('|')}
+  data-channel={video.channel}
+  data-search={searchBlob}
+>
+  <div class="video-frame" data-lite-yt>
+    <button
+      type="button"
+      class="video-trigger"
+      data-video-id={video.id}
+      data-video-title={video.title}
+      aria-label={`Play lecture: ${video.title}`}
+    >
+      <img
+        src={video.thumbnail}
+        alt={video.title}
+        loading="lazy"
+        decoding="async"
+        class="video-thumb"
+      />
+      <span class="video-scrim" aria-hidden="true"></span>
+      <span class="video-play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M8 5.5v13l11-6.5-11-6.5z" />
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <div class="video-body">
+    <div class="video-meta-top">
+      <span class="badge-source">{video.channel}</span>
+      {formattedDate && <time class="video-date" datetime={video.publishedAt}>{formattedDate}</time>}
+    </div>
+
+    <h3 class="video-title">{video.title}</h3>
+
+    {video.description && <p class="video-desc">{video.description}</p>}
+
+    <div class="video-footer">
+      <div class="video-tags">
+        {(video.topics || []).map((topic) => (
+          <span class="tag">{topic}</span>
+        ))}
+      </div>
+      <a
+        href={video.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="video-ext-link"
+      >
+        YouTube ↗
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .video-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #04070d;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .video-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .video-trigger:hover .video-thumb {
+    transform: scale(1.03);
+  }
+
+  .video-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45));
+  }
+
+  .video-play-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(7, 11, 20, 0.72);
+    border: 1px solid var(--border-accent);
+    color: var(--accent-primary);
+    backdrop-filter: blur(8px);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .video-trigger:hover .video-play-btn {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--accent-primary);
+    color: var(--accent-ink);
+  }
+
+  :global(.video-frame iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.2rem 1.3rem 1.3rem;
+    flex: 1;
+  }
+
+  .video-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .video-date {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .video-title {
+    font-size: 1.24rem;
+    line-height: 1.26;
+  }
+
+  .video-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .video-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .video-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .video-ext-link {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent-primary);
+    margin-left: auto;
+  }
+
+  .video-ext-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const btn = target?.closest<HTMLButtonElement>('[data-video-id]');
+    if (!btn) return;
+    const frame = btn.closest('[data-lite-yt]');
+    const videoId = btn.dataset.videoId;
+    const title = btn.dataset.videoTitle || 'YouTube lecture player';
+    if (!frame || !videoId) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    iframe.title = title;
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+  });
+</script>

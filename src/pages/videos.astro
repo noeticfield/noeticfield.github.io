@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoCard from '../components/VideoCard.astro';
+import videos from '../data/videos.json';
+
+const topics = ['All', 'NDE', 'Quantum Mind', 'Non-Locality', 'Neuroscience & Philosophy'];
+const channels = ['All', ...Array.from(new Set(videos.map((v) => v.channel))).sort()];
+---
+
+<BaseLayout
+  title="Lectures & Dialogues — Noetic Field"
+  description="Curated lectures, symposia, and conversations from IANDS, Essentia Foundation, Closer To Truth, New Thinking Allowed, Theories of Everything, and The Diary Of A CEO (DOAC)."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow">Curated YouTube Symposia &amp; Interviews</span>
+      <h1>Lectures &amp; Dialogues</h1>
+      <p class="page-hero-lead">
+        Long-form talks, interviews with physicists, neuroscientists, and clinicians, and conference proceedings. Select any talk to play directly on the page or open the original broadcast.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card toolbar">
+        <div class="toolbar-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="video-search"
+              placeholder="Search lectures, speakers, topics..."
+              aria-label="Search videos"
+            />
+          </div>
+
+          <div class="toolbar-right">
+            <select id="channel-select" class="select-control" aria-label="Filter by channel">
+              {channels.map((ch) => (
+                <option value={ch}>{ch === 'All' ? 'Channel: All Sources' : ch}</option>
+              ))}
+            </select>
+            <span class="results-meta" id="video-count">
+              Showing {videos.length} of {videos.length}
+            </span>
+          </div>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Filter videos by topic">
+          {topics.map((topic, idx) => (
+            <button
+              type="button"
+              class="pill"
+              data-video-topic={topic}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid-3" id="videos-grid">
+        {videos.map((video) => (
+          <VideoCard video={video} />
+        ))}
+      </div>
+
+      <div class="card empty-state" id="videos-empty" hidden>
+        <p>No lectures matched your current filters.</p>
+        <button type="button" class="btn btn-ghost" id="reset-video-filters" style="margin-top: 1rem;">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('video-search') as HTMLInputElement | null;
+  const channelSelect = document.getElementById('channel-select') as HTMLSelectElement | null;
+  const topicPills = document.querySelectorAll<HTMLButtonElement>('[data-video-topic]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#videos-grid [data-filter-item]'));
+  const countEl = document.getElementById('video-count');
+  const emptyEl = document.getElementById('videos-empty');
+  const resetBtn = document.getElementById('reset-video-filters');
+
+  let activeTopic = 'All';
+
+  function syncTopicPills() {
+    topicPills.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.videoTopic === activeTopic));
+    });
+  }
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const channel = channelSelect?.value || 'All';
+    let visible = 0;
+
+    for (const card of cards) {
+      const topics = (card.dataset.topics || '').split('|');
+      const cardChannel = card.dataset.channel || '';
+      const searchBlob = card.dataset.search || '';
+
+      const matchesTopic = activeTopic === 'All' || topics.includes(activeTopic);
+      const matchesChannel = channel === 'All' || cardChannel === channel;
+      const matchesQuery = !query || searchBlob.includes(query);
+
+      const show = matchesTopic && matchesChannel && matchesQuery;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+
+    if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length}`;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  }
+
+  topicPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTopic = btn.dataset.videoTopic || 'All';
+      syncTopicPills();
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+  channelSelect?.addEventListener('change', applyFilters);
+
+  resetBtn?.addEventListener('click', () => {
+    activeTopic = 'All';
+    if (searchInput) searchInput.value = '';
+    if (channelSelect) channelSelect.value = 'All';
+    syncTopicPills();
+    applyFilters();
+  });
+</script>

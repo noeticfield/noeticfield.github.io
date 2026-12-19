@@ -1,0 +1,517 @@
+[
+  {
+    "id": "moody-life-after-life",
+    "title": "Life After Life",
+    "author": "Raymond A. Moody Jr.",
+    "year": 1975,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Introductory",
+    "summary": "The foundational work that coined the term 'near-death experience' and identified recurring phenomenological elements across more than 100 resuscitation accounts.",
+    "whyItMatters": "Established the modern clinical vocabulary and cross-case taxonomy that launched five decades of empirical NDE research.",
+    "tags": [
+      "NDE",
+      "Phenomenology",
+      "History"
+    ],
+    "url": "https://openlibrary.org/works/OL128905W/Life_after_life",
+    "featured": false,
+    "cover": "/images/books/moody-life-after-life.jpg"
+  },
+  {
+    "id": "van-lommel-consciousness-beyond-life",
+    "title": "Consciousness Beyond Life: The Science of the Near-Death Experience",
+    "author": "Pim van Lommel",
+    "year": 2010,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Popular Science",
+    "summary": "A Dutch cardiologist synthesizes his landmark Lancet prospective study on cardiac arrest survivors and examines non-local consciousness models.",
+    "whyItMatters": "Brings prospective hospital methodology and clinical physiology directly into the debate over consciousness during transient cortical silence.",
+    "tags": [
+      "NDE",
+      "Cardiac Arrest",
+      "Non-Locality"
+    ],
+    "url": "https://openlibrary.org/isbn/9780061777264",
+    "featured": true,
+    "cover": "/images/books/van-lommel-consciousness-beyond-life.jpg"
+  },
+  {
+    "id": "greyson-after",
+    "title": "After: A Doctor Explores What Near-Death Experiences Reveal about Life and Beyond",
+    "author": "Bruce Greyson",
+    "year": 2021,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Introductory",
+    "summary": "Co-founder of IANDS and creator of the Greyson NDE Scale reflects on forty years of investigating medical anomalies, terminal lucidity, and veridical perception.",
+    "whyItMatters": "Offers an accessible, evidence-grounded synthesis by one of psychiatry's most cautious and respected NDE researchers.",
+    "tags": [
+      "NDE",
+      "Psychiatry",
+      "Greyson Scale"
+    ],
+    "url": "https://openlibrary.org/isbn/9781250263032",
+    "featured": false,
+    "cover": "/images/books/greyson-after.jpg"
+  },
+  {
+    "id": "parnia-lucid-dying",
+    "title": "Lucid Dying: The New Science Revolutionizing How We Understand Life and Death",
+    "author": "Sam Parnia",
+    "year": 2024,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Popular Science",
+    "summary": "Critical-care physician Sam Parnia reviews resuscitation neuroscience, recalled experiences of death, and EEG gamma bursts recorded during CPR.",
+    "whyItMatters": "Connects bedside resuscitation data and large-scale multicenter clinical trials to contemporary philosophy of mind.",
+    "tags": [
+      "NDE",
+      "Resuscitation",
+      "Neuroscience"
+    ],
+    "url": "https://openlibrary.org/isbn/9780306831287",
+    "featured": false,
+    "cover": "/images/books/parnia-lucid-dying.jpg"
+  },
+  {
+    "id": "parnia-aware-ii-2023",
+    "title": "AWAreness during REsuscitation - II: A multi-center study of consciousness and awareness in cardiac arrest",
+    "author": "Sam Parnia et al.",
+    "year": 2023,
+    "type": "Landmark Paper",
+    "category": "Near-Death Studies",
+    "difficulty": "Academic",
+    "summary": "Prospective multi-center hospital study tracking 567 cardiac arrest patients with real-time cerebral oximetry, EEG, and audiovisual awareness testing during CPR.",
+    "whyItMatters": "Demonstrates measurable near-normal EEG rhythms emerging well into resuscitation alongside structured recalled experiences.",
+    "tags": [
+      "NDE",
+      "AWARE II",
+      "EEG",
+      "Clinical Trial"
+    ],
+    "url": "https://doi.org/10.1016/j.resuscitation.2023.109903",
+    "featured": false,
+    "cover": null
+  },
+  {
+    "id": "penrose-emperors-new-mind",
+    "title": "The Emperor's New Mind: Concerning Computers, Minds, and the Laws of Physics",
+    "author": "Roger Penrose",
+    "year": 1989,
+    "type": "Book",
+    "category": "Quantum Consciousness",
+    "difficulty": "Academic",
+    "summary": "Nobel laureate Roger Penrose invokes Gödel's incompleteness theorem and quantum gravity to argue that conscious understanding is non-computational.",
+    "whyItMatters": "Laid the mathematical and physical foundation for seeking objective quantum state reduction mechanisms in the brain.",
+    "tags": [
+      "Quantum Mind",
+      "Non-Computability",
+      "Physics"
+    ],
+    "url": "https://openlibrary.org/isbn/9780192861988",
+    "featured": false,
+    "cover": "/images/books/penrose-emperors-new-mind.jpg"
+  },
+  {
+    "id": "penrose-shadows-of-the-mind",
+    "title": "Shadows of the Mind: A Search for the Missing Science of Consciousness",
+    "author": "Roger Penrose",
+    "year": 1994,
+    "type": "Book",
+    "category": "Quantum Consciousness",
+    "difficulty": "Academic",
+    "summary": "Expands the non-computability thesis and introduces neuronal microtubules as candidate biological sites for coherent quantum superposition and objective reduction.",
+    "whyItMatters": "Marks the collaboration with Stuart Hameroff that crystallized into the Orchestrated Objective Reduction (Orch-OR) framework.",
+    "tags": [
+      "Quantum Mind",
+      "Orch-OR",
+      "Microtubules"
+    ],
+    "url": "https://openlibrary.org/isbn/9780099582113",
+    "featured": false,
+    "cover": "/images/books/penrose-shadows-of-the-mind.jpg"
+  },
+  {
+    "id": "hameroff-penrose-orch-or-2014",
+    "title": "Consciousness in the universe: A review of the 'Orch OR' theory",
+    "author": "Stuart Hameroff & Roger Penrose",
+    "year": 2014,
+    "type": "Landmark Paper",
+    "category": "Quantum Consciousness",
+    "difficulty": "Academic",
+    "summary": "Comprehensive peer-reviewed update addressing decoherence critiques, anesthetic mechanisms, dipole oscillations in tubulin, and testable predictions of Orch-OR.",
+    "whyItMatters": "Remains the definitive reference formulation of Orch-OR, engaging directly with quantum biology and EEG oscillation hypotheses.",
+    "tags": [
+      "Orch-OR",
+      "Decoherence",
+      "Quantum Biology"
+    ],
+    "url": "https://doi.org/10.1016/j.plrev.2013.08.002",
+    "featured": true,
+    "cover": null
+  },
+  {
+    "id": "stapp-mindful-universe",
+    "title": "Mindful Universe: Quantum Mechanics and the Participating Observer",
+    "author": "Henry P. Stapp",
+    "year": 2007,
+    "type": "Book",
+    "category": "Quantum Consciousness",
+    "difficulty": "Academic",
+    "summary": "Theoretical physicist Henry Stapp builds on John von Neumann's measurement formalism and the quantum Zeno effect to examine how attention interacts with neural states.",
+    "whyItMatters": "Presents one of the clearest orthodox quantum-mechanical models treating conscious choice as physically efficacious.",
+    "tags": [
+      "Quantum Mechanics",
+      "Observer Effect",
+      "Quantum Zeno"
+    ],
+    "url": "https://openlibrary.org/isbn/9783540724131",
+    "featured": false,
+    "cover": "/images/books/stapp-mindful-universe.jpg"
+  },
+  {
+    "id": "kelly-irreducible-mind",
+    "title": "Irreducible Mind: Toward a Psychology for the 21st Century",
+    "author": "Edward F. Kelly, Emily Williams Kelly, Adam Crabtree, Alan Gauld, Michael Grosso & Bruce Greyson",
+    "year": 2007,
+    "type": "Book",
+    "category": "Non-Local Mind & Idealism",
+    "difficulty": "Academic",
+    "summary": "An exhaustive 800-page empirical critique of reductive physicalism, documenting filter/transmission theories of mind across memory, placebo, genius, and NDEs.",
+    "whyItMatters": "Revived William James and Frederic Myers' transmission model with rigorous historical and clinical documentation.",
+    "tags": [
+      "Non-Locality",
+      "Filter Theory",
+      "Empirical Psychology"
+    ],
+    "url": "https://openlibrary.org/isbn/9780742547926",
+    "featured": false,
+    "cover": "/images/books/kelly-irreducible-mind.jpg"
+  },
+  {
+    "id": "kelly-beyond-physicalism",
+    "title": "Beyond Physicalism: Toward Reconciliation of Science and Spirituality",
+    "author": "Edward F. Kelly, Adam Crabtree & Paul Marshall (Eds.)",
+    "year": 2015,
+    "type": "Book",
+    "category": "Non-Local Mind & Idealism",
+    "difficulty": "Academic",
+    "summary": "Physicists, neuroscientists, and philosophers collaborate on post-physicalist ontologies—panentheism, dual-aspect monism, and quantum foundations.",
+    "whyItMatters": "Bridges empirical anomalies of consciousness with coherent metaphysical architectures.",
+    "tags": [
+      "Post-Physicalism",
+      "Dual-Aspect Monism",
+      "Ontology"
+    ],
+    "url": "https://openlibrary.org/isbn/9781442232389",
+    "featured": false,
+    "cover": "/images/books/kelly-beyond-physicalism.jpg"
+  },
+  {
+    "id": "chalmers-conscious-mind",
+    "title": "The Conscious Mind: In Search of a Fundamental Theory",
+    "author": "David J. Chalmers",
+    "year": 1996,
+    "type": "Book",
+    "category": "Philosophy & Neuroscience",
+    "difficulty": "Academic",
+    "summary": "Formulates the 'hard problem of consciousness' and argues that phenomenal experience cannot be derived solely from physical structure and function.",
+    "whyItMatters": "Defines the modern philosophical landscape, motivating property dualism, panpsychism, and information-fundamental theories.",
+    "tags": [
+      "Hard Problem",
+      "Philosophy of Mind",
+      "Panpsychism"
+    ],
+    "url": "https://openlibrary.org/isbn/9780195117899",
+    "featured": true,
+    "cover": "/images/books/chalmers-conscious-mind.jpg"
+  },
+  {
+    "id": "kastrup-why-materialism-is-baloney",
+    "title": "Why Materialism Is Baloney: How True Skeptics Know There Is No Death and Fathom Answers to Life, the Universe, and Everything",
+    "author": "Bernardo Kastrup",
+    "year": 2014,
+    "type": "Book",
+    "category": "Non-Local Mind & Idealism",
+    "difficulty": "Popular Science",
+    "summary": "Computer scientist and philosopher Bernardo Kastrup outlines analytic idealism, proposing individual minds as dissociated alters within universal consciousness.",
+    "whyItMatters": "Provides an intuitive, parsimonious non-materialist framework closely aligned with Essentia Foundation discourse.",
+    "tags": [
+      "Analytic Idealism",
+      "Dissociation",
+      "Non-Locality"
+    ],
+    "url": "https://openlibrary.org/isbn/9781782793625",
+    "featured": false,
+    "cover": "/images/books/kastrup-why-materialism-is-baloney.jpg"
+  },
+  {
+    "id": "faggin-irreducible",
+    "title": "Irreducible: Consciousness, Life, Computers, and Human Nature",
+    "author": "Federico Faggin",
+    "year": 2024,
+    "type": "Book",
+    "category": "Quantum Consciousness",
+    "difficulty": "Popular Science",
+    "summary": "Physicist and co-creator of the microprocessor draws on quantum information theory to argue that conscious fields—not silicon computation—are fundamental.",
+    "whyItMatters": "Brings an insider's view of computing hardware and quantum fields to the distinction between syntax and lived qualia.",
+    "tags": [
+      "Quantum Information",
+      "Qualia",
+      "AI Limits"
+    ],
+    "url": "https://openlibrary.org/isbn/9781803415093",
+    "featured": false,
+    "cover": "/images/books/faggin-irreducible.jpg"
+  },
+  {
+    "id": "hoffman-case-against-reality",
+    "title": "The Case Against Reality: Why Evolution Hid the Truth from Our Eyes",
+    "author": "Donald D. Hoffman",
+    "year": 2019,
+    "type": "Book",
+    "category": "Philosophy & Neuroscience",
+    "difficulty": "Popular Science",
+    "summary": "Cognitive scientist Donald Hoffman presents evolutionary game theory results suggesting perception acts as a fitness user-interface rather than a literal window on spacetime.",
+    "whyItMatters": "Opens a rigorous mathematical bridge between evolutionary biology, spacetime emergence, and conscious-agent networks.",
+    "tags": [
+      "Interface Theory",
+      "Conscious Agents",
+      "Perception"
+    ],
+    "url": "https://openlibrary.org/isbn/9780393254693",
+    "featured": false,
+    "cover": "/images/books/hoffman-case-against-reality.jpg"
+  },
+  {
+    "id": "koch-then-i-am-myself-the-world",
+    "title": "Then I Am Myself the World: What Consciousness Is and How to Expand It",
+    "author": "Christof Koch",
+    "year": 2024,
+    "type": "Book",
+    "category": "Philosophy & Neuroscience",
+    "difficulty": "Popular Science",
+    "summary": "Neuroscientist Christof Koch examines Integrated Information Theory (IIT), split-brain findings, psychedelics, and near-death states through an empirical lens.",
+    "whyItMatters": "Articulates a leading neurobiological mathematical theory of consciousness while remaining open to unusual conscious states.",
+    "tags": [
+      "IIT",
+      "Neuroscience",
+      "Integrated Information"
+    ],
+    "url": "https://openlibrary.org/isbn/9781541602809",
+    "featured": false,
+    "cover": "/images/books/koch-then-i-am-myself-the-world.jpg"
+  },
+  {
+    "id": "long-evidence-of-the-afterlife",
+    "title": "Evidence of the Afterlife: The Science of Near-Death Experiences",
+    "author": "Jeffrey Long & Paul Perry",
+    "year": 2010,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Introductory",
+    "summary": "Synthesizes quantitative patterns from over 1,300 cases submitted to the Near Death Experience Research Foundation (NDERF), including blind and pediatric accounts.",
+    "whyItMatters": "Presents statistical cross-cultural consistency across one of the world's largest NDE databases.",
+    "tags": [
+      "NDE",
+      "NDERF",
+      "Cross-Cultural"
+    ],
+    "url": "https://openlibrary.org/isbn/9780061452574",
+    "featured": false,
+    "cover": "/images/books/long-evidence-of-the-afterlife.jpg"
+  },
+  {
+    "id": "fenwick-truth-in-the-light",
+    "title": "The Truth in the Light: An Investigation of Over 300 Near-Death Experiences",
+    "author": "Peter Fenwick & Elizabeth Fenwick",
+    "year": 1995,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Introductory",
+    "summary": "British neuropsychiatrist Peter Fenwick analyzes over 300 firsthand UK accounts alongside neurological explanations, cardiac physiology, and deathbed visions.",
+    "whyItMatters": "A classic clinical investigation distinguishing hypoxic hallucinations from structured NDE phenomenology.",
+    "tags": [
+      "NDE",
+      "Neuropsychiatry",
+      "Clinical Cases"
+    ],
+    "url": "https://openlibrary.org/isbn/9781908733085",
+    "featured": false,
+    "cover": "/images/books/fenwick-truth-in-the-light.jpg"
+  },
+  {
+    "id": "segarra-the-life-beyond",
+    "title": "The Life Beyond: The True Story of a Surgeon, His Patients, and the Supraconsciousness That Proves the Afterlife Exists",
+    "author": "Manuel Sans Segarra & Juan Carlos Cebrián",
+    "year": 2024,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Popular Science",
+    "summary": "Originally published in Spanish as La supraconciencia existe: Vida después de la vida (2024; English edition 2026), digestive surgeon Manuel Sans Segarra recounts how clinical encounters with patients surviving cardiac arrest shifted his view from reductive materialism to supraconsciousness.",
+    "whyItMatters": "Brings a European surgical career and clinical hospital perspective into dialogue with near-death testimony and non-local consciousness models.",
+    "tags": [
+      "NDE",
+      "Surgery",
+      "Supraconsciousness",
+      "Non-Locality"
+    ],
+    "url": "https://openlibrary.org/isbn/9781841816845",
+    "featured": false,
+    "cover": "/images/books/segarra-the-life-beyond.jpg"
+  },
+  {
+    "id": "kerr-death-is-but-a-dream",
+    "title": "Death Is But a Dream: Finding Hope and Meaning at Life's End",
+    "author": "Christopher Kerr & Carine Mardorossian",
+    "year": 2020,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Introductory",
+    "summary": "Hospice physician and researcher Christopher Kerr documents over 1,400 end-of-life dreams and visions (ELDVs) observed at Buffalo Hospice, examining their emotional clarity, recurrent symbolism, and clinical distinction from delirium.",
+    "whyItMatters": "Fills a vital empirical gap between palliative care and NDE studies, showing meaningful conscious phenomena emerging in actively dying patients.",
+    "tags": [
+      "Hospice",
+      "End-of-Life Dreams",
+      "Palliative Care"
+    ],
+    "url": "https://openlibrary.org/isbn/9780525542841",
+    "featured": false,
+    "cover": "/images/books/kerr-death-is-but-a-dream.jpg"
+  },
+  {
+    "id": "batthyany-threshold",
+    "title": "Threshold: Terminal Lucidity and the Border of Life and Death",
+    "author": "Alexander Batthyány",
+    "year": 2023,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Popular Science",
+    "summary": "Cognitive scientist Alexander Batthyány surveys hundreds of clinical reports of paradoxical and terminal lucidity—brief periods of lucid speech, memory, and recognition shortly before death in patients with advanced neurodegeneration.",
+    "whyItMatters": "Challenges strict localized brain-production assumptions by examining how complex mental coherence can surface despite severe structural decline.",
+    "tags": [
+      "Terminal Lucidity",
+      "Dementia",
+      "Consciousness"
+    ],
+    "url": "https://openlibrary.org/isbn/9781250782281",
+    "featured": false,
+    "cover": "/images/books/batthyany-threshold.jpg"
+  },
+  {
+    "id": "ring-mindsight",
+    "title": "Mindsight: Near-Death and Out-of-Body Experiences in the Blind",
+    "author": "Kenneth Ring & Sharon Cooper",
+    "year": 1999,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Academic",
+    "summary": "Investigates 31 blind respondents—including individuals blind from birth—who reported structured visual-like awareness and environmental impressions during near-death and out-of-body episodes.",
+    "whyItMatters": "Provides one of the landmark case series testing whether NDE perception depends exclusively on intact retinal and primary visual pathways.",
+    "tags": [
+      "NDE",
+      "Blind Perception",
+      "Veridical OBE"
+    ],
+    "url": "https://openlibrary.org/isbn/9780595434978",
+    "featured": false,
+    "cover": "/images/books/ring-mindsight.jpg"
+  },
+  {
+    "id": "tucker-return-to-life",
+    "title": "Return to Life: Extraordinary Cases of Children Who Remember Past Lives",
+    "author": "Jim B. Tucker",
+    "year": 2013,
+    "type": "Book",
+    "category": "Non-Local Mind & Idealism",
+    "difficulty": "Introductory",
+    "summary": "Child psychiatrist Jim B. Tucker reviews contemporary American cases investigated at the University of Virginia Division of Perceptual Studies (DOPS), documenting young children reporting verifiable historical details.",
+    "whyItMatters": "Extends Ian Stevenson's multi-decade archival methodology to modern documented cases bearing on non-local memory and continuity theories.",
+    "tags": [
+      "UVA DOPS",
+      "Pediatric Cases",
+      "Non-Local Memory"
+    ],
+    "url": "https://openlibrary.org/isbn/9781250063364",
+    "featured": false,
+    "cover": "/images/books/tucker-return-to-life.jpg"
+  },
+  {
+    "id": "peters-at-heavens-door",
+    "title": "At Heaven's Door: What Shared Journeys to the Afterlife Teach About Dying Well and Living Better",
+    "author": "William Peters",
+    "year": 2022,
+    "type": "Book",
+    "category": "Near-Death Studies",
+    "difficulty": "Introductory",
+    "summary": "Psychotherapist and Shared Crossing Project founder William Peters compiles research on shared death experiences (SDEs), where healthy caregivers and relatives perceive imagery or consciousness transitions alongside the dying.",
+    "whyItMatters": "Highlights an important control comparison for physiology-only hypotheses, since bystanders experience anomalous phenomena without hypoxia or cardiac arrest.",
+    "tags": [
+      "Shared Death Experience",
+      "Hospice",
+      "End-of-Life"
+    ],
+    "url": "https://openlibrary.org/isbn/9781982150426",
+    "featured": false,
+    "cover": "/images/books/peters-at-heavens-door.jpg"
+  },
+  {
+    "id": "al-khalili-life-on-the-edge",
+    "title": "Life on the Edge: The Coming of Age of Quantum Biology",
+    "author": "Jim Al-Khalili & Johnjoe McFadden",
+    "year": 2014,
+    "type": "Book",
+    "category": "Quantum Consciousness",
+    "difficulty": "Popular Science",
+    "summary": "Theoretical physicist Jim Al-Khalili and geneticist Johnjoe McFadden trace empirical evidence for non-trivial quantum effects in photosynthesis, enzyme tunneling, magnetoreception, and neural ion channels.",
+    "whyItMatters": "Demonstrates how evolved biological structures shelter quantum coherence in warm, wet environments, grounding debates on decoherence timescales.",
+    "tags": [
+      "Quantum Biology",
+      "Coherence",
+      "Decoherence"
+    ],
+    "url": "https://openlibrary.org/isbn/9780552167819",
+    "featured": false,
+    "cover": "/images/books/al-khalili-life-on-the-edge.jpg"
+  },
+  {
+    "id": "goff-galileos-error",
+    "title": "Galileo's Error: Foundations for a New Science of Consciousness",
+    "author": "Philip Goff",
+    "year": 2019,
+    "type": "Book",
+    "category": "Philosophy & Neuroscience",
+    "difficulty": "Introductory",
+    "summary": "Philosopher Philip Goff traces how mathematical physics systematically set aside qualitative subjectivity after Galileo, and makes the modern philosophical case for Russellian panpsychism.",
+    "whyItMatters": "Clarifies the conceptual boundary between quantitative physical structure and intrinsic qualitative experience for readers navigating philosophy of mind.",
+    "tags": [
+      "Panpsychism",
+      "Philosophy of Mind",
+      "Hard Problem"
+    ],
+    "url": "https://openlibrary.org/isbn/9781524761891",
+    "featured": false,
+    "cover": "/images/books/goff-galileos-error.jpg"
+  },
+  {
+    "id": "seth-being-you",
+    "title": "Being You: A New Science of Consciousness",
+    "author": "Anil Seth",
+    "year": 2021,
+    "type": "Book",
+    "category": "Philosophy & Neuroscience",
+    "difficulty": "Popular Science",
+    "summary": "Computational neuroscientist Anil Seth presents the biological naturalism and Bayesian 'controlled hallucination' framework, modeling perception and selfhood through cortical predictive processing.",
+    "whyItMatters": "Supplies essential physicalist balance from cognitive neuroscience, sharpening readers' ability to test non-local hypotheses against leading brain-based theories.",
+    "tags": [
+      "Predictive Processing",
+      "Neuroscience",
+      "Critical Balance"
+    ],
+    "url": "https://openlibrary.org/isbn/9780571337774",
+    "featured": false,
+    "cover": "/images/books/seth-being-you.jpg"
+  }
+]

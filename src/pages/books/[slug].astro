@@ -1,0 +1,559 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import author from '../../data/author.json';
+
+export function getStaticPaths() {
+  return author.books.map((book) => ({
+    params: { slug: book.slug },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props;
+const companion = author.books.find((item) => item.slug !== book.slug);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://noeticfield.github.io';
+const bookUrl = `${siteOrigin}/books/${book.slug}/`;
+const pdfUrl = `${siteOrigin}${book.downloadUrl}`;
+const coverUrl = `${siteOrigin}${book.cover}`;
+
+const bookSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: book.title,
+  alternativeHeadline: book.subtitle,
+  description: book.description,
+  numberOfPages: book.pages,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  url: bookUrl,
+  image: coverUrl,
+  author: {
+    '@type': 'Person',
+    name: author.name,
+    url: `${siteOrigin}/about/`,
+  },
+  publisher: {
+    '@type': 'Person',
+    name: author.name,
+    url: `${siteOrigin}/about/`,
+  },
+  encoding: {
+    '@type': 'MediaObject',
+    encodingFormat: 'application/pdf',
+    contentUrl: pdfUrl,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteOrigin}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'About & Author',
+      item: `${siteOrigin}/about/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: book.title,
+      item: bookUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${book.title} by ${author.name} — Noetic Field`}
+  description={`${book.subtitle}. ${book.description}`}
+  ogImage={book.cover}
+  ogType="book"
+  jsonLd={[bookSchema, breadcrumbSchema]}
+>
+  <section class="page-head">
+    <div class="container">
+      <nav class="book-breadcrumb" aria-label="Breadcrumb">
+        <a href="/about/">About &amp; Author</a>
+        <span aria-hidden="true">/</span>
+        <span>{book.volumeLabel}</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section book-page-section">
+    <div class="container book-stack">
+      <article class="card book-hero-card">
+        <div class="book-hero-cover">
+          <img
+            src={book.cover}
+            alt={`${book.title} by ${author.name}`}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="book-hero-meta">
+          <div class="book-badge-row">
+            <span class="badge-oa">{book.volumeLabel}</span>
+            <span class="badge-source">{book.pages} Pages</span>
+            <span class="badge-source">PDF · {book.fileSize}</span>
+            <span class="badge-source">Free Open Edition</span>
+          </div>
+
+          <h1 class="book-hero-title">{book.title}</h1>
+          <p class="book-hero-sub">{book.subtitle}</p>
+          <p class="book-hero-author">
+            By <a href="/about/">{author.name}</a>
+            {book.seriesNote ? ` · ${book.seriesNote}` : ''}
+          </p>
+          <p class="book-hero-desc">{book.description}</p>
+
+          <div class="book-hero-actions">
+            <a href="#reader" class="btn btn-primary">Read Online ↓</a>
+            <a href={book.downloadUrl} download class="btn btn-ghost">
+              Download PDF ({book.fileSize})
+            </a>
+            <a
+              href={book.downloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Open PDF ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card book-seo-card" aria-labelledby="toc-heading">
+        <div class="book-seo-grid">
+          <div class="book-excerpt-col">
+            <span class="section-eyebrow">Opening Excerpt</span>
+            <h2>Inside the Book</h2>
+            {book.epigraph && (
+              <blockquote class="book-epigraph">
+                “{book.epigraph}”
+              </blockquote>
+            )}
+            <div class="excerpt-paragraphs">
+              {book.excerpt.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+
+          <div class="book-toc-col">
+            <span class="section-eyebrow">Full Structure</span>
+            <h2 id="toc-heading">Table of Contents</h2>
+            <div class="toc-groups">
+              {book.toc.map((group) => (
+                <div class="toc-group">
+                  <h3>{group.part}</h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article id="reader" class="card book-reader-card" aria-labelledby="reader-heading">
+        <div class="reader-toolbar">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom: 0.2rem;">Embedded Edition</span>
+            <h2 id="reader-heading" class="reader-title">
+              Interactive Reader — {book.title}
+            </h2>
+          </div>
+
+          <div class="reader-actions">
+            <a href={book.downloadUrl} download class="btn btn-ghost btn-sm">
+              Download PDF
+            </a>
+            <a
+              href={book.downloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              Fullscreen PDF ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="pdf-frame-wrap">
+          <iframe
+            src={`${book.downloadUrl}#view=FitH`}
+            title={`${book.title} — PDF Reader`}
+            class="pdf-viewer"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <p class="reader-fallback">
+          Prefer your native PDF viewer?{' '}
+          <a href={book.downloadUrl} target="_blank" rel="noopener noreferrer">
+            Open the PDF in a dedicated tab
+          </a>{' '}
+          or{' '}
+          <a href={book.downloadUrl} download>
+            download the complete {book.pages}-page volume ({book.fileSize})
+          </a>
+          .
+        </p>
+      </article>
+
+      {companion && (
+        <article class="card companion-card">
+          <div class="companion-cover">
+            <a href={companion.readOnlineUrl} aria-label={`Read ${companion.title}`}>
+              <img src={companion.cover} alt={companion.title} loading="lazy" decoding="async" />
+            </a>
+          </div>
+
+          <div class="companion-body">
+            <span class="section-eyebrow" style="margin-bottom: 0.25rem;">
+              Companion Volume · {companion.volumeLabel}
+            </span>
+            <h3>
+              <a href={companion.readOnlineUrl}>{companion.title}</a>
+            </h3>
+            <p class="companion-sub">{companion.subtitle}</p>
+            <p class="companion-desc">{companion.description}</p>
+            <div class="companion-actions">
+              <a href={companion.readOnlineUrl} class="btn btn-primary btn-sm">
+                Explore {companion.volumeLabel} →
+              </a>
+              <a href="/about/" class="btn btn-ghost btn-sm">
+                Author Profile &amp; Bio
+              </a>
+            </div>
+          </div>
+        </article>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 0.6rem;
+  }
+
+  .book-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .book-breadcrumb a {
+    color: var(--accent-primary);
+  }
+
+  .book-page-section {
+    padding-top: 0.8rem;
+  }
+
+  .book-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.65rem;
+  }
+
+  .book-hero-card {
+    padding: 1.85rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .book-hero-cover {
+    width: 220px;
+    aspect-ratio: 5 / 8;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-card);
+    background: var(--bg-elevated);
+  }
+
+  .book-hero-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .book-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .book-hero-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+    line-height: 1.06;
+    margin-bottom: 0.45rem;
+  }
+
+  .book-hero-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    color: var(--accent-primary);
+    line-height: 1.35;
+    margin-bottom: 0.65rem;
+  }
+
+  .book-hero-author {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .book-hero-author a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .book-hero-desc {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 65ch;
+    margin-bottom: 1.35rem;
+  }
+
+  .book-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .book-seo-card {
+    padding: 1.85rem;
+  }
+
+  .book-seo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 2.2rem;
+    align-items: start;
+  }
+
+  .book-seo-card h2 {
+    font-size: 1.65rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .book-epigraph {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1.1rem;
+    border-left: 2px solid var(--accent-primary);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.16rem;
+    color: var(--text-primary);
+  }
+
+  .excerpt-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.74;
+  }
+
+  .toc-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.35rem;
+  }
+
+  .toc-group h3 {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-primary);
+    margin-bottom: 0.42rem;
+  }
+
+  .toc-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .toc-group li {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    padding-left: 0.7rem;
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .book-reader-card {
+    padding: 1.5rem 1.65rem;
+  }
+
+  .reader-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .reader-title {
+    font-size: 1.5rem;
+  }
+
+  .reader-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .pdf-frame-wrap {
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: #141820;
+  }
+
+  .pdf-viewer {
+    display: block;
+    width: 100%;
+    height: min(78vh, 840px);
+    min-height: 520px;
+    border: 0;
+  }
+
+  .reader-fallback {
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .reader-fallback a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .companion-card {
+    padding: 1.45rem 1.65rem;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 1.35rem;
+    align-items: center;
+  }
+
+  .companion-cover {
+    width: 96px;
+    aspect-ratio: 5 / 8;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+  }
+
+  .companion-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .companion-body h3 {
+    font-size: 1.45rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .companion-body h3 a {
+    color: var(--text-primary);
+  }
+
+  .companion-body h3 a:hover {
+    color: var(--accent-primary);
+  }
+
+  .companion-sub {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .companion-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+
+  .companion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 860px) {
+    .book-hero-card {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+    .book-hero-cover {
+      width: 170px;
+    }
+    .book-seo-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .toc-groups {
+      grid-template-columns: 1fr;
+    }
+    .pdf-viewer {
+      height: 65vh;
+      min-height: 400px;
+    }
+    .companion-card {
+      grid-template-columns: 1fr;
+    }
+    .companion-cover {
+      width: 112px;
+    }
+  }
+</style>

@@ -1,0 +1,282 @@
+---
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  heading = 'Send a Message',
+  intro = 'Questions about the books, suggestions for peer-reviewed papers or foundational literature, or site feedback — write directly below.',
+} = Astro.props;
+---
+
+<section class="card contact-card" aria-labelledby="contact-form-heading">
+  <div class="contact-card-head">
+    <span class="section-eyebrow">Direct Message</span>
+    <h2 id="contact-form-heading">{heading}</h2>
+    <p class="contact-intro">{intro}</p>
+  </div>
+
+  <form
+    class="contact-form"
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    data-contact-form
+  >
+    <input type="hidden" name="access_key" value="e6f397a7-b179-4bc4-873d-dc0de53f26c0" />
+    <input type="hidden" name="from_name" value="Noetic Field" />
+    <input
+      type="checkbox"
+      name="botcheck"
+      style="display: none;"
+      tabindex="-1"
+      autocomplete="off"
+    />
+
+    <div class="form-row">
+      <label class="form-field">
+        <span>Name</span>
+        <input
+          type="text"
+          name="name"
+          required
+          placeholder="Your name"
+          autocomplete="name"
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Email</span>
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+      </label>
+    </div>
+
+    <label class="form-field">
+      <span>Topic</span>
+      <select name="subject" required>
+        <option value="Noetic Field — General Inquiry">General Inquiry</option>
+        <option value="Noetic Field — Suggest a Paper or Book">Suggest a Paper or Book</option>
+        <option value="Noetic Field — Question About the Books">Question About the Books</option>
+        <option value="Noetic Field — Site Feedback / Broken Link">Site Feedback / Broken Link</option>
+      </select>
+    </label>
+
+    <label class="form-field">
+      <span>Message</span>
+      <textarea
+        name="message"
+        rows="5"
+        required
+        placeholder="Share your message, question, or a paper/book citation..."
+      ></textarea>
+    </label>
+
+    <div class="form-footer">
+      <button type="submit" class="btn btn-primary" data-submit-btn>
+        Send Message
+      </button>
+      <p class="form-privacy">
+        Your email address is used only to reply and is never shared publicly.
+      </p>
+    </div>
+
+    <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+  </form>
+</section>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('form[data-contact-form]');
+
+  forms.forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!statusEl || !submitBtn) return;
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      const defaultBtnText = submitBtn.textContent || 'Send Message';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.hidden = true;
+      statusEl.className = 'form-status';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (res.ok && data?.success) {
+          statusEl.textContent =
+            'Thank you — your message has been sent. You will receive a reply at the email address you provided.';
+          statusEl.classList.add('is-success');
+          statusEl.hidden = false;
+          form.reset();
+        } else {
+          statusEl.textContent =
+            data?.message || 'Unable to deliver the message right now. Please try again in a moment.';
+          statusEl.classList.add('is-error');
+          statusEl.hidden = false;
+        }
+      } catch {
+        statusEl.textContent =
+          'Network error while sending the message. Please check your connection and try again.';
+        statusEl.classList.add('is-error');
+        statusEl.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-card {
+    padding: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .contact-card-head h2 {
+    font-size: 1.75rem;
+    color: var(--accent-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-intro {
+    color: var(--text-secondary);
+    line-height: 1.68;
+    max-width: 64ch;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .form-field span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.72rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: border-color 180ms ease, background 180ms ease;
+  }
+
+  .form-field select option {
+    background: #101622;
+    color: #eef3fb;
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    background: rgba(255, 255, 255, 0.065);
+  }
+
+  .form-field textarea {
+    resize: vertical;
+    min-height: 128px;
+  }
+
+  .form-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.2rem;
+  }
+
+  .form-footer .btn[disabled] {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .form-privacy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .form-status {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .form-status.is-success {
+    border: 1px solid rgba(98, 214, 152, 0.45);
+    background: rgba(98, 214, 152, 0.1);
+    color: #b7f5d2;
+  }
+
+  .form-status.is-error {
+    border: 1px solid rgba(255, 114, 114, 0.45);
+    background: rgba(255, 114, 114, 0.1);
+    color: #ffd0d0;
+  }
+
+  @media (max-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .contact-card {
+      padding: 1.35rem;
+    }
+  }
+</style>

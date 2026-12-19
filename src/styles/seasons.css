@@ -1,0 +1,154 @@
+/* Seasonal theme definitions controlled by <html data-season="..."> */
+
+:root,
+[data-season='winter'] {
+  --season-label: 'Winter Solstice';
+  --bg-base: #070b14;
+  --bg-elevated: #0d1526;
+  --bg-glass: rgba(13, 21, 38, 0.72);
+  --bg-glass-hover: rgba(18, 30, 52, 0.86);
+  --bg-header: rgba(7, 11, 20, 0.78);
+  --border-subtle: rgba(148, 197, 255, 0.14);
+  --border-strong: rgba(148, 197, 255, 0.28);
+  --border-accent: rgba(125, 211, 252, 0.45);
+  --text-primary: #eef4fc;
+  --text-secondary: #b6c5dc;
+  --text-muted: #7c90ad;
+  --accent-primary: #7dd3fc;
+  --accent-secondary: #a5b4fc;
+  --accent-ink: #04121f;
+  --accent-soft: rgba(125, 211, 252, 0.13);
+  --badge-oa-bg: rgba(52, 211, 153, 0.14);
+  --badge-oa-text: #6ee7b7;
+  --badge-oa-border: rgba(52, 211, 153, 0.32);
+  --ambient-glow-1: rgba(56, 189, 248, 0.14);
+  --ambient-glow-2: rgba(129, 140, 248, 0.12);
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(7, 11, 20, 0.55) 0%,
+    rgba(7, 11, 20, 0.72) 55%,
+    #070b14 100%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(7, 11, 20, 0.88) 0%,
+    rgba(7, 11, 20, 0.52) 55%,
+    rgba(7, 11, 20, 0.25) 100%
+  );
+  --hero-bg-image: url('/images/seasons/winter.jpg');
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+[data-season='spring'] {
+  --season-label: 'Vernal Dawn';
+  --bg-base: #081211;
+  --bg-elevated: #10201d;
+  --bg-glass: rgba(15, 31, 28, 0.72);
+  --bg-glass-hover: rgba(21, 43, 39, 0.86);
+  --bg-header: rgba(8, 18, 17, 0.78);
+  --border-subtle: rgba(110, 231, 183, 0.15);
+  --border-strong: rgba(249, 168, 212, 0.28);
+  --border-accent: rgba(110, 231, 183, 0.45);
+  --text-primary: #eff8f5;
+  --text-secondary: #bad3cb;
+  --text-muted: #7ea095;
+  --accent-primary: #6ee7b7;
+  --accent-secondary: #f9a8d4;
+  --accent-ink: #041b15;
+  --accent-soft: rgba(110, 231, 183, 0.13);
+  --badge-oa-bg: rgba(110, 231, 183, 0.16);
+  --badge-oa-text: #86efac;
+  --badge-oa-border: rgba(110, 231, 183, 0.34);
+  --ambient-glow-1: rgba(52, 211, 153, 0.14);
+  --ambient-glow-2: rgba(244, 114, 182, 0.11);
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(8, 18, 17, 0.52) 0%,
+    rgba(8, 18, 17, 0.72) 55%,
+    #081211 100%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(8, 18, 17, 0.88) 0%,
+    rgba(8, 18, 17, 0.5) 55%,
+    rgba(8, 18, 17, 0.25) 100%
+  );
+  --hero-bg-image: url('/images/seasons/spring.jpg');
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.62);
+}
+
+[data-season='summer'] {
+  --season-label: 'Summer Solstice';
+  --bg-base: #071018;
+  --bg-elevated: #0e1e2b;
+  --bg-glass: rgba(14, 30, 43, 0.72);
+  --bg-glass-hover: rgba(19, 41, 58, 0.86);
+  --bg-header: rgba(7, 16, 24, 0.78);
+  --border-subtle: rgba(251, 191, 36, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.28);
+  --border-accent: rgba(251, 191, 36, 0.48);
+  --text-primary: #f7f4eb;
+  --text-secondary: #c5ced6;
+  --text-muted: #8499a8;
+  --accent-primary: #fbbf24;
+  --accent-secondary: #38bdf8;
+  --accent-ink: #1a1203;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --badge-oa-bg: rgba(52, 211, 153, 0.14);
+  --badge-oa-text: #6ee7b7;
+  --badge-oa-border: rgba(52, 211, 153, 0.32);
+  --ambient-glow-1: rgba(251, 191, 36, 0.13);
+  --ambient-glow-2: rgba(14, 165, 233, 0.14);
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(7, 16, 24, 0.52) 0%,
+    rgba(7, 16, 24, 0.7) 55%,
+    #071018 100%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(7, 16, 24, 0.88) 0%,
+    rgba(7, 16, 24, 0.5) 55%,
+    rgba(7, 16, 24, 0.25) 100%
+  );
+  --hero-bg-image: url('/images/seasons/summer.jpg');
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+[data-season='autumn'] {
+  --season-label: 'Autumn Equinox';
+  --bg-base: #130b0a;
+  --bg-elevated: #211311;
+  --bg-glass: rgba(33, 19, 17, 0.74);
+  --bg-glass-hover: rgba(46, 26, 22, 0.88);
+  --bg-header: rgba(19, 11, 10, 0.8);
+  --border-subtle: rgba(245, 158, 11, 0.16);
+  --border-strong: rgba(251, 146, 60, 0.3);
+  --border-accent: rgba(245, 158, 11, 0.48);
+  --text-primary: #faf1ea;
+  --text-secondary: #d5bfb4;
+  --text-muted: #9b7e72;
+  --accent-primary: #f59e0b;
+  --accent-secondary: #fb7185;
+  --accent-ink: #1c0c04;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --badge-oa-bg: rgba(52, 211, 153, 0.14);
+  --badge-oa-text: #6ee7b7;
+  --badge-oa-border: rgba(52, 211, 153, 0.32);
+  --ambient-glow-1: rgba(245, 158, 11, 0.14);
+  --ambient-glow-2: rgba(225, 29, 72, 0.11);
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(19, 11, 10, 0.52) 0%,
+    rgba(19, 11, 10, 0.74) 55%,
+    #130b0a 100%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(19, 11, 10, 0.88) 0%,
+    rgba(19, 11, 10, 0.5) 55%,
+    rgba(19, 11, 10, 0.25) 100%
+  );
+  --hero-bg-image: url('/images/seasons/autumn.jpg');
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.68);
+}

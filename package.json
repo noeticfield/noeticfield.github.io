@@ -1,0 +1,16 @@
+{
+  "name": "noeticfield-github-io",
+  "version": "1.0.0",
+  "description": "Noetic Field — Consciousness, NDE & Quantum Reality",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "fetch-content": "node scripts/fetch-content.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

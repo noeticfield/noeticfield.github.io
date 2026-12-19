@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    id: 'aware-ii',
+    topic: 'Clinical NDE Studies',
+    filterHref: '/articles?topic=NDE',
+    question: 'What did the AWARE II clinical study find about consciousness during cardiac arrest?',
+    answer:
+      'The multi-center AWARE II study (Parnia et al., Resuscitation, 2023) monitored 567 in-hospital cardiac arrest patients with real-time EEG, cerebral oximetry, and audiovisual cues during CPR. Researchers observed transient spikes of near-normal EEG rhythms—including gamma, delta, and alpha activity—emerging up to 35 to 60 minutes into resuscitation, alongside structured recalled experiences of death in a subset of survivors.',
+  },
+  {
+    id: 'orch-or-decoherence',
+    topic: 'Quantum Mind',
+    filterHref: '/articles?topic=Quantum+Mind',
+    question: 'How does the Orch-OR theory respond to the quantum decoherence critique in warm brains?',
+    answer:
+      'Critics such as Max Tegmark argued that thermal vibrations inside warm, wet neural tissue would collapse quantum superpositions within femtoseconds. Stuart Hameroff and Roger Penrose counter that hydrophobic pockets within neuronal microtubules insulate dipole oscillations and point to quantum biology findings—such as long-lived coherence in photosynthetic complexes—while proposing testable anesthetic and megahertz-resonance predictions.',
+  },
+  {
+    id: 'nonlocal-consciousness',
+    topic: 'Non-Locality',
+    filterHref: '/articles?topic=Non-Locality',
+    question: 'What does non-local consciousness mean in clinical research and philosophy of mind?',
+    answer:
+      'Non-local consciousness refers to hypotheses—explored by cardiologist Pim van Lommel, Edward Kelly, and analytic idealists—in which conscious experience is not strictly produced inside cortical circuitry like heat from an engine, but instead interfaces with or is filtered through the brain. The term borrows from quantum non-locality metaphorically to describe awareness unlocalized to classical neuronal computation alone.',
+  },
+  {
+    id: 'nde-vs-hypoxia',
+    topic: 'Neurophysiology',
+    filterHref: '/articles?topic=NDE',
+    question: 'How do researchers distinguish near-death experiences from ordinary hypoxic hallucinations?',
+    answer:
+      'Clinicians including Bruce Greyson and Peter Fenwick compare NDE phenomenology against confusion caused by cerebral hypoxia or anesthesia emergence. Hypoxic delirium is typically fragmented, disoriented, and swiftly forgotten, whereas NDEs frequently exhibit hyper-lucid narrative structure, verified timeline order, lasting psychological transformation, and occasional reports of out-of-body perception.',
+  },
+  {
+    id: 'terminal-lucidity',
+    topic: 'Clinical Anomalies',
+    filterHref: '/articles?topic=Non-Locality',
+    question: 'Why does terminal lucidity challenge strictly linear brain-damage models of memory?',
+    answer:
+      'Terminal or paradoxical lucidity occurs when patients with severe, structurally advanced neurodegeneration—such as late-stage Alzheimer’s disease or major strokes—suddenly regain coherent speech, recognition, and autobiographical memory shortly before death. Because structural tissue cannot regrow in hours, these episodes prompt investigation into transient network reactivation and transmission-filter hypotheses.',
+  },
+  {
+    id: 'hard-problem-idealism',
+    topic: 'Philosophy of Mind',
+    filterHref: '/articles?topic=Neuroscience+%26+Philosophy',
+    question: 'How do the hard problem of consciousness and analytic idealism relate to materialism?',
+    answer:
+      'David Chalmers’ hard problem asks why physical brain processing should be accompanied by subjective inner experience (qualia) at all. Analytic idealism, articulated by Bernardo Kastrup, inverts physicalism by treating phenomenal consciousness as ontologically fundamental and physical matter as how conscious processes appear across an observational interface.',
+  },
+  {
+    id: 'iit-and-ai',
+    topic: 'Neuroscience & AI',
+    filterHref: '/articles?topic=Neuroscience+%26+Philosophy',
+    question: 'Can computational artificial intelligence be conscious according to Integrated Information Theory?',
+    answer:
+      'Integrated Information Theory (IIT), championed by Giulio Tononi and Christof Koch, ties consciousness to a system’s intrinsic cause-effect power (Phi) rather than input-output behavior. Under IIT, standard von Neumann computers running feed-forward AI architectures lack high integrated causal feedback and therefore simulate intelligence without necessarily generating subjective experience.',
+  },
+  {
+    id: 'evaluating-research',
+    topic: 'Research Methodology',
+    filterHref: '/library',
+    question: 'How can readers critically evaluate peer-reviewed studies and preprints on consciousness?',
+    answer:
+      'Start by distinguishing prospective hospital cohort designs (such as AWARE II or van Lommel’s Lancet study) and peer-reviewed reviews from unrefereed preprints on arXiv or Zenodo. Check sample sizes, EEG/oximetry controls, competing neurobiological explanations, and whether predictions are experimentally falsifiable.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Key Questions & Guides — Noetic Field"
+  description="Clear, evidence-grounded answers to key questions on AWARE II cardiac arrest research, Orch-OR quantum decoherence, non-local consciousness, terminal lucidity, and the hard problem."
+  jsonLd={faqSchema}
+>
+  <section class="page-hero">
+    <div class="container-narrow">
+      <span class="section-eyebrow">Conceptual Primer &amp; FAQ</span>
+      <h1>Key Questions &amp; Guides</h1>
+      <p class="page-hero-lead">
+        Direct, research-grounded answers to the recurring scientific and philosophical questions across near-death studies, quantum biology, and foundations of consciousness.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow faq-stack">
+      <nav class="card toc-card" aria-label="Question index">
+        <span class="toc-label">Jump to Question</span>
+        <ol class="toc-list">
+          {faqs.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.question}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {faqs.map((item, index) => (
+        <article id={item.id} class="card faq-card">
+          <div class="faq-top">
+            <span class="badge-source">0{index + 1} · {item.topic}</span>
+            <a href={item.filterHref} class="faq-explore">Related research →</a>
+          </div>
+          <h2 class="faq-question">{item.question}</h2>
+          <p class="faq-answer">{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .toc-card {
+    padding: 1.35rem 1.6rem;
+  }
+
+  .toc-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .toc-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .toc-list a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .faq-card {
+    padding: 1.6rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .faq-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .faq-explore {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent-primary);
+  }
+
+  .faq-explore:hover {
+    text-decoration: underline;
+  }
+
+  .faq-question {
+    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+    line-height: 1.22;
+    color: var(--text-primary);
+  }
+
+  .faq-answer {
+    color: var(--text-secondary);
+    line-height: 1.72;
+    font-size: 0.98rem;
+  }
+</style>

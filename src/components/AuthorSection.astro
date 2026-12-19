@@ -1,0 +1,314 @@
+---
+import BrandMark from './BrandMark.astro';
+import author from '../data/author.json';
+---
+
+<section class="card author-showcase" aria-labelledby="author-heading">
+  <div class="author-header">
+    <div class="author-avatar-frame">
+      {author.photo ? (
+        <img
+          src={author.photo}
+          alt={author.name}
+          class="author-avatar"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="author-avatar-placeholder" aria-hidden="true">
+          <BrandMark size={42} />
+        </div>
+      )}
+    </div>
+
+    <div class="author-bio-col">
+      <div class="author-kicker-row">
+        <span class="section-eyebrow" style="margin-bottom: 0;">Project Author &amp; Curator</span>
+      </div>
+      <h2 id="author-heading" class="author-name">{author.name}</h2>
+      <p class="author-role">{author.role}</p>
+      <p class="author-bio">{author.bio}</p>
+    </div>
+  </div>
+
+  <div class="author-books-section">
+    <div class="author-books-head">
+      <h3>Original Books by the Author</h3>
+      <span class="books-hint">Read directly in browser or download</span>
+    </div>
+
+    <div class="author-books-grid">
+      {author.books.map((book, idx) => (
+        <article class="author-book-card">
+          <div class="author-book-cover">
+            {book.cover ? (
+              <a href={book.readOnlineUrl} class="cover-link" aria-label={`Read ${book.title} online`}>
+                <img src={book.cover} alt={book.title} loading="lazy" decoding="async" />
+              </a>
+            ) : (
+              <div class="author-cover-placeholder" aria-hidden="true">
+                <span class="cover-num">0{idx + 1}</span>
+                <span class="cover-label">Original Edition</span>
+              </div>
+            )}
+          </div>
+
+          <div class="author-book-info">
+            <h4 class="author-book-title">
+              <a href={book.readOnlineUrl} class="book-title-link">{book.title}</a>
+            </h4>
+            <p class="author-book-sub">{book.subtitle}</p>
+            {(book.volumeLabel || book.pages) && (
+              <p class="author-book-specs">
+                {book.volumeLabel}{book.pages ? ` · ${book.pages} pages` : ''}{book.fileSize ? ` · PDF (${book.fileSize})` : ''}
+              </p>
+            )}
+            <p class="author-book-desc">{book.description}</p>
+
+            <div class="author-book-actions">
+              <a href={book.readOnlineUrl} class="btn btn-primary btn-sm">
+                Read Online
+              </a>
+              <a href={book.downloadUrl} download class="btn btn-ghost btn-sm">
+                Download PDF
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .author-showcase {
+    padding: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .author-header {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1.65rem;
+    align-items: center;
+  }
+
+  .author-avatar-frame {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-accent);
+    background: linear-gradient(145deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+    display: grid;
+    place-items: center;
+  }
+
+  .author-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 22%;
+  }
+
+  .author-avatar-placeholder {
+    color: var(--accent-primary);
+    opacity: 0.85;
+  }
+
+  .author-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .author-name {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .author-role {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-primary);
+    margin-bottom: 0.7rem;
+  }
+
+  .author-bio {
+    color: var(--text-secondary);
+    line-height: 1.68;
+  }
+
+  .author-books-section {
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .author-books-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .author-books-head h3 {
+    font-size: 1.48rem;
+  }
+
+  .books-hint {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .author-books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .author-book-card {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 1.05rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .author-book-cover {
+    width: 112px;
+    height: 179px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(155deg, var(--accent-soft), rgba(0, 0, 0, 0.45));
+  }
+
+  .cover-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .author-book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 260ms ease;
+  }
+
+  .cover-link:hover img {
+    transform: scale(1.03);
+  }
+
+  .author-cover-placeholder {
+    width: 100%;
+    height: 100%;
+    padding: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-num {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    line-height: 1;
+  }
+
+  .cover-label {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+
+  .author-book-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .author-book-title {
+    font-size: 1.2rem;
+    line-height: 1.22;
+  }
+
+  .book-title-link {
+    color: var(--text-primary);
+    transition: color 180ms ease;
+  }
+
+  .book-title-link:hover {
+    color: var(--accent-primary);
+  }
+
+  .author-book-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-primary);
+    line-height: 1.4;
+  }
+
+  .author-book-specs {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .author-book-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .author-book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
+  }
+
+  .btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 760px) {
+    .author-header {
+      grid-template-columns: 1fr;
+    }
+    .author-avatar-frame {
+      width: 112px;
+      height: 112px;
+    }
+    .author-books-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .author-book-card {
+      grid-template-columns: 1fr;
+    }
+    .author-book-cover {
+      width: 112px;
+      height: 179px;
+    }
+  }
+</style>

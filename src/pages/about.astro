@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorSection from '../components/AuthorSection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import author from '../data/author.json';
+import meta from '../data/meta.json';
+
+const lastUpdated = meta?.lastUpdated
+  ? new Date(meta.lastUpdated).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    })
+  : 'Recently';
+
+const siteOrigin = (Astro.site?.toString().replace(/\/$/, '') ?? 'https://noeticfield.github.io');
+const personId = `${siteOrigin}/about/#author`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': personId,
+  name: author.name,
+  jobTitle: author.role,
+  description: author.bio,
+  url: `${siteOrigin}/about/`,
+  ...(author.photo ? { image: `${siteOrigin}${author.photo}` } : {}),
+};
+
+const bookSchemas = author.books.map((book) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: book.title,
+  alternativeHeadline: book.subtitle,
+  description: book.description,
+  numberOfPages: book.pages,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  url: `${siteOrigin}${book.readOnlineUrl}`,
+  image: `${siteOrigin}${book.cover}`,
+  author: { '@id': personId },
+  encoding: {
+    '@type': 'MediaObject',
+    encodingFormat: 'application/pdf',
+    contentUrl: `${siteOrigin}${book.downloadUrl}`,
+  },
+}));
+---
+
+<BaseLayout
+  title="About Yuri Pikalov — Noetic Field"
+  description="Meet Yuri Pikalov, creator of the Noetic Field online project and author of What We Carry With Us and What We Leave Behind. Read both open-edition books online or explore how the research observatory operates."
+  ogImage={author.photo || undefined}
+  jsonLd={[personSchema, ...bookSchemas]}
+>
+  <section class="page-hero">
+    <div class="container-narrow">
+      <span class="section-eyebrow">About &amp; Editorial Method</span>
+      <h1>About Noetic Field</h1>
+      <p class="page-hero-lead">
+        An independent open-science observatory exploring near-death studies, quantum theories of consciousness, and non-local mind—curating primary literature, recorded dialogues, and foundational monographs in one quiet, accessible archive.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow about-stack">
+      <AuthorSection />
+
+      <article class="card about-block">
+        <h2>Purpose &amp; Editorial Stance</h2>
+        <p>
+          Serious inquiry into consciousness spans clinical resuscitation medicine, theoretical physics, molecular neurobiology, and philosophy of mind—yet publications are scattered across medical indexes, preprint servers, and specialist video symposia.
+        </p>
+        <p>
+          Noetic Field brings these threads together in a calm, distraction-free interface. Every card links directly to its authoritative primary source (PubMed, arXiv, DOI landing pages, or official video channels) without scraping full copyrighted texts or hosting unauthorized files.
+        </p>
+      </article>
+
+      <article class="card about-block">
+        <h2>Open-Science Indexing &amp; Sources</h2>
+        <p>
+          Noetic Field updates its catalog daily from open academic repositories and curated scientific channels, deduplicating new publications and linking directly to authoritative primary records—without paywalls, tracking scripts, or advertising.
+        </p>
+
+        <div class="source-grid">
+          <div class="source-item">
+            <span class="badge-source">PubMed</span>
+            <p>Peer-reviewed biomedical &amp; resuscitation studies (NDE, cardiac arrest awareness, Orch-OR, terminal lucidity).</p>
+          </div>
+          <div class="source-item">
+            <span class="badge-source">arXiv Preprints</span>
+            <p>Open-access physics and quantitative biology preprints on quantum decoherence and formal consciousness models.</p>
+          </div>
+          <div class="source-item">
+            <span class="badge-source">OpenAlex</span>
+            <p>Cross-disciplinary metadata and Open Access PDF resolution across journals and repositories.</p>
+          </div>
+          <div class="source-item">
+            <span class="badge-source">Scientific Video Archives</span>
+            <p>Filtered symposia and interviews from IANDS, Essentia Foundation, Closer To Truth, New Thinking Allowed, Theories of Everything, and The Diary Of A CEO (DOAC).</p>
+          </div>
+        </div>
+
+        <p class="sync-stamp">
+          Last archive update: {lastUpdated} · {meta.articleCount} papers &amp; {meta.videoCount} lectures indexed.
+        </p>
+      </article>
+
+      <article class="card about-block">
+        <h2>Living Seasonal Design</h2>
+        <p>
+          The visual palette, artwork, and subtle ambient atmosphere automatically shift with the calendar season:
+        </p>
+        <ul class="season-list">
+          <li><strong>Winter (Dec–Feb):</strong> Midnight indigo palette, frosted glass surfaces, and drifting snow.</li>
+          <li><strong>Spring (Mar–May):</strong> Vernal emerald &amp; rose-quartz dawn with gently drifting blossoms.</li>
+          <li><strong>Summer (Jun–Aug):</strong> Nocturnal solstice teal &amp; gold with softly pulsing fireflies.</li>
+          <li><strong>Autumn (Sep–Nov):</strong> Deep umber &amp; amber twilight with swaying autumn leaves.</li>
+        </ul>
+        <p>
+          You can override any season manually or pause ambient particle motion at any time using the header controls (or the mobile navigation drawer); preferences are saved locally in your browser and automatically respect your device’s reduced-motion setting.
+        </p>
+      </article>
+
+      <article class="card about-block disclaimer">
+        <h2>Research Disclaimer</h2>
+        <p>
+          Indexed papers, preprints, and lectures represent diverse empirical findings and theoretical hypotheses ranging from clinical neuroscience to speculative quantum foundations and philosophy. Inclusion in the automated feed reflects keyword relevance across open repositories rather than clinical advice or endorsement of any single metaphysical framework.
+        </p>
+      </article>
+
+      <div id="contact">
+        <ContactForm
+          heading="Get in Touch"
+          intro="Have a peer-reviewed study to recommend, a question about What We Carry With Us or What We Leave Behind, or feedback on the project? Send a message directly below."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-block {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .about-block h2 {
+    font-size: 1.7rem;
+    color: var(--accent-primary);
+  }
+
+  .about-block p,
+  .about-block li {
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 0.5rem;
+  }
+
+  .source-item {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .source-item p {
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .sync-stamp {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .season-list {
+    margin: 0.25rem 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .season-list strong {
+    color: var(--text-primary);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--accent-primary);
+  }
+
+  @media (max-width: 680px) {
+    .source-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

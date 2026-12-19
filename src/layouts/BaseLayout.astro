@@ -1,0 +1,122 @@
+---
+import '../styles/tokens.css';
+import '../styles/seasons.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = 'An automated open-science observatory exploring near-death experiences, quantum mind hypotheses, non-local consciousness, and foundational literature.',
+  ogImage = '/images/seasons/winter.jpg',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL('https://noeticfield.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
+const ogImageUrl = new URL(ogImage, siteOrigin);
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Noetic Field',
+  alternateName: 'Noetic Field — Consciousness, NDE & Quantum Reality',
+  url: siteOrigin.href,
+  description,
+};
+
+const schemas = Array.isArray(jsonLd)
+  ? [websiteSchema, ...jsonLd]
+  : jsonLd
+    ? [websiteSchema, jsonLd]
+    : [websiteSchema];
+---
+
+<!doctype html>
+<html lang="en" data-season="winter" data-season-mode="auto" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Noetic Field RSS Feed" href="/rss.xml" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="Noetic Field" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={ogImageUrl.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl.href} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-paint season resolution to eliminate FOUC -->
+    <script is:inline>
+      (function () {
+        try {
+          var mode = localStorage.getItem('noeticfield-season') || 'auto';
+          var valid = ['auto', 'winter', 'spring', 'summer', 'autumn'];
+          if (valid.indexOf(mode) === -1) mode = 'auto';
+          var season = mode;
+          if (mode === 'auto') {
+            var m = new Date().getMonth();
+            if (m === 11 || m === 0 || m === 1) season = 'winter';
+            else if (m >= 2 && m <= 4) season = 'spring';
+            else if (m >= 5 && m <= 7) season = 'summer';
+            else season = 'autumn';
+          }
+          var motion = localStorage.getItem('noeticfield-motion');
+          if (motion !== 'on' && motion !== 'off') {
+            motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'off'
+              : 'on';
+          }
+          var root = document.documentElement;
+          root.dataset.season = season;
+          root.dataset.seasonMode = mode;
+          root.dataset.motion = motion;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <canvas id="season-canvas" aria-hidden="true"></canvas>
+    <div class="site-shell">
+      <Header currentPath={Astro.url.pathname} />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <script>
+      import { initSeasonEngine } from '../scripts/season-engine';
+      initSeasonEngine();
+    </script>
+  </body>
+</html>

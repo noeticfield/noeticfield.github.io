@@ -1,0 +1,175 @@
+{
+  "status": "published",
+  "name": "Yuri Pikalov",
+  "role": "Creator of the Noetic Field Online Project · Independent Researcher & Author",
+  "photo": "/images/author/author.jpg",
+  "bio": "Creator of the Noetic Field online project and independent author of What We Carry With Us and What We Leave Behind. Focusing on cross-disciplinary synthesis, Yuri Pikalov curates peer-reviewed NDE studies, quantum mind hypotheses, and philosophy of mind using open-science databases and AI-assisted literature analysis.",
+  "books": [
+    {
+      "slug": "what-we-carry-with-us",
+      "volumeLabel": "Book One",
+      "seriesNote": "Book One of the dilogy",
+      "title": "What We Carry With Us",
+      "subtitle": "What happens to us when life ends — and what remains, when the answers run out",
+      "pages": 143,
+      "fileSize": "1.14 MB",
+      "description": "An evidence-led investigation of near-death testimonies, shared death experiences, terminal lucidity, and filter models of consciousness—weighing materialist critiques against cases where conventional explanations run out.",
+      "cover": "/images/author/what-we-carry-with-us.jpg",
+      "readOnlineUrl": "/books/what-we-carry-with-us",
+      "downloadUrl": "/books/what-we-carry-with-us.pdf",
+      "epigraph": "We carry with us not what we took from life — only what we gave it.",
+      "excerpt": [
+        "What happens to a person when they die? For thousands of years the answer was faith — and for thousands of years, doubt.",
+        "But something has changed in the last few decades — for the first time in this whole long history. The question gained more than priests and thinkers. It gained witnesses. Medicine learned to bring people back from the very threshold, and instead of hushing the ones who returned, we started listening to them. Counting them. Recording, comparing, checking. What accumulated was something humanity had never had before: not legends about the edge of life, but testimony from it — thousands of testimonies."
+      ],
+      "toc": [
+        {
+          "part": "Opening",
+          "items": ["Before the Road"]
+        },
+        {
+          "part": "Part I. The Crack",
+          "items": [
+            "Chapter One. The Man Who Was Struck by Music",
+            "Chapter Two. Can We Believe Them?",
+            "Chapter Three. What's Hard to Explain"
+          ]
+        },
+        {
+          "part": "Part II. Witnesses",
+          "items": [
+            "Chapter Four. Those Who See First",
+            "Chapter Five. The Healthy at the Bedside",
+            "Chapter Six. Other Doors",
+            "Chapter Seven. The Dark Side"
+          ]
+        },
+        {
+          "part": "Part III. What a Mind Can Do",
+          "items": [
+            "Chapter Eight. The Children Who Remember",
+            "Chapter Nine. When a Fading Brain Suddenly Clears",
+            "Chapter Ten. Power Over the Body"
+          ]
+        },
+        {
+          "part": "Part IV. On the Scales",
+          "items": [
+            "Chapter Eleven. The Best the Skeptics Have",
+            "Chapter Twelve. Where the Explanations Run Out"
+          ]
+        },
+        {
+          "part": "Part V. The Frame",
+          "items": [
+            "Chapter Thirteen. The Brain as a Filter",
+            "Chapter Fourteen. One Stone"
+          ]
+        },
+        {
+          "part": "Part VI. What Remains",
+          "items": [
+            "Chapter Fifteen. Realer Than Waking Life",
+            "Chapter Sixteen. What They Come Back With",
+            "Chapter Seventeen. Living Differently",
+            "Epilogue",
+            "Acknowledgments"
+          ]
+        },
+        {
+          "part": "Appendix. Open Horizons",
+          "items": [
+            "Voices Through the Wall",
+            "What Lies Between",
+            "Ancient Maps",
+            "Meaningful Coincidences",
+            "Uninvited Guests",
+            "Time, Which Maybe Has No Arrow",
+            "Immortality From an Equation"
+          ]
+        },
+        {
+          "part": "Reference Apparatus",
+          "items": [
+            "On Method and Sources",
+            "Sources by Chapter",
+            "Glossary"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "what-we-leave-behind",
+      "volumeLabel": "Book Two",
+      "seriesNote": "Book Two of a dilogy (Book One: What We Carry With Us)",
+      "title": "What We Leave Behind",
+      "subtitle": "How the Experience of the Border Reshapes the Project of the Future",
+      "pages": 131,
+      "fileSize": "1.58 MB",
+      "description": "Book Two of the dilogy treats near-death and border-state insights not merely as comfort, but as a design brief—examining restorative justice, post-scarcity economics, AI ethics, medicine, ecology, and civilization.",
+      "cover": "/images/author/what-we-leave-behind.jpg",
+      "readOnlineUrl": "/books/what-we-leave-behind",
+      "downloadUrl": "/books/what-we-leave-behind.pdf",
+      "excerpt": [
+        "The first book of this pair, What We Carry With Us, was devoted to these testimonies themselves: what people actually experience at the border, how much trust those reports deserve, and what they mean for each of us individually. This book is about something else. It begins with a question I didn't have the courage to ask in the first one, and which has not left me alone since. If the clearest states available to a human being — states in which everything superficial falls away — unanimously agree on what matters and what doesn't, then why is the civilization human beings have built arranged in exactly the opposite way?",
+        "And, above all: what would happen if we took these reports seriously? Not as comfort for the grieving, and not as a handsome phrase for a headstone — but as a design brief."
+      ],
+      "toc": [
+        {
+          "part": "Prologue",
+          "items": ["PROLOGUE: Two Heights"]
+        },
+        {
+          "part": "PART ONE: THE FORMULA",
+          "items": [
+            "1. Data from the Border",
+            "2. The Axiom and Three Shifts",
+            "3. Mirror or Window",
+            "4. The Civilization That Turned Away from Death"
+          ]
+        },
+        {
+          "part": "PART TWO: GREEN SHOOTS — WHAT ALREADY WORKS",
+          "items": [
+            "5. Justice: Awareness Instead of Punishment",
+            "6. Economics: From Growth to Sufficiency",
+            "7. Animals: Neighbors in Consciousness",
+            "8. Nature and Technology: From Conquest to Co-Authorship",
+            "9. Education and Science: Growing Consciousness"
+          ]
+        },
+        {
+          "part": "PART THREE: VECTORS — THE FORCES RESHAPING THE WORLD",
+          "items": [
+            "10. Artificial Intelligence: Whose Ethics Are We Encoding",
+            "11. The Medicine of Consciousness",
+            "12. Space: The Overview Effect",
+            "13. Economics After Scarcity"
+          ]
+        },
+        {
+          "part": "PART FOUR: MECHANICS — HOW WE GET FROM HERE TO THERE",
+          "items": [
+            "14. How Cooperation Invades a World of Competition",
+            "15. The Shadow of Utopia"
+          ]
+        },
+        {
+          "part": "PART FIVE: THE IMMUNE SYSTEM",
+          "items": [
+            "16. Four Principles",
+            "17. What You Can Start Tomorrow"
+          ]
+        },
+        {
+          "part": "Closing & Apparatus",
+          "items": [
+            "EPILOGUE: Before the Reckoning",
+            "GLOSSARY",
+            "REFERENCE APPARATUS"
+          ]
+        }
+      ]
+    }
+  ]
+}

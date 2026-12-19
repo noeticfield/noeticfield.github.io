@@ -1,0 +1,332 @@
+---
+export interface BookItem {
+  id: string;
+  title: string;
+  author: string;
+  year: number;
+  type: string;
+  category: string;
+  difficulty: string;
+  summary: string;
+  whyItMatters: string;
+  tags: string[];
+  url: string;
+  cover?: string | null;
+  featured?: boolean;
+}
+
+interface Props {
+  book: BookItem;
+}
+
+const { book } = Astro.props;
+
+const searchBlob = [
+  book.title,
+  book.author,
+  String(book.year),
+  book.category,
+  book.difficulty,
+  book.summary,
+  book.whyItMatters,
+  ...(book.tags || []),
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  class="card book-card"
+  data-filter-item
+  data-category={book.category}
+  data-difficulty={book.difficulty}
+  data-search={searchBlob}
+>
+  <div class="book-spine" data-cat={book.category}>
+    <span class="book-category">{book.category}</span>
+    <span class="book-year">{book.year} · {book.type}</span>
+  </div>
+
+  <a
+    href={book.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="book-cover-stage"
+    aria-label={`Open reference for ${book.title}`}
+  >
+    {book.cover ? (
+      <>
+        <div
+          class="book-cover-backdrop"
+          style={`background-image: url('${book.cover}')`}
+          aria-hidden="true"
+        ></div>
+        <img
+          src={book.cover}
+          alt={`Book cover: ${book.title}`}
+          loading="lazy"
+          decoding="async"
+          class="book-cover-img"
+        />
+      </>
+    ) : (
+      <div class="monograph-plate" aria-hidden="true">
+        <div class="plate-grid"></div>
+        <span class="plate-kicker">{book.type} · {book.year}</span>
+        <span class="plate-title">{book.title}</span>
+        <span class="plate-author">{book.author}</span>
+      </div>
+    )}
+  </a>
+
+  <div class="book-body">
+    <div class="book-title-row">
+      <h3 class="book-title">
+        <a href={book.url} target="_blank" rel="noopener noreferrer">{book.title}</a>
+      </h3>
+    </div>
+
+    <p class="book-author">{book.author}</p>
+
+    <p class="book-summary">{book.summary}</p>
+
+    <div class="book-significance">
+      <span class="sig-label">Why it matters</span>
+      <p class="sig-text">{book.whyItMatters}</p>
+    </div>
+
+    <div class="book-footer">
+      <div class="book-meta-pills">
+        <span class="badge-difficulty">{book.difficulty}</span>
+        {(book.tags || []).slice(0, 2).map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+      <a href={book.url} target="_blank" rel="noopener noreferrer" class="book-link">
+        Reference ↗
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .book-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .book-spine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: linear-gradient(90deg, var(--accent-soft), rgba(255, 255, 255, 0.02));
+  }
+
+  .book-category {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  .book-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .book-cover-stage {
+    position: relative;
+    height: 228px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.25rem;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .book-cover-backdrop {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(22px) brightness(0.45) saturate(1.1);
+    opacity: 0.55;
+    transform: scale(1.1);
+  }
+
+  .book-cover-img {
+    position: relative;
+    z-index: 1;
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .book-cover-stage:hover .book-cover-img {
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  .monograph-plate {
+    position: relative;
+    width: 152px;
+    height: 196px;
+    padding: 0.95rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 5px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.45));
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+
+  .plate-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+
+  .plate-kicker {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  .plate-title {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.22;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .plate-author {
+    position: relative;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .book-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.25rem;
+    flex: 1;
+  }
+
+  .book-title {
+    font-size: 1.34rem;
+    line-height: 1.22;
+  }
+
+  .book-title a:hover {
+    color: var(--accent-primary);
+  }
+
+  .book-author {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .book-summary {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .book-significance {
+    margin-top: auto;
+    padding: 0.72rem 0.9rem;
+    border-left: 2px solid var(--accent-primary);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .sig-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-primary);
+    margin-bottom: 0.2rem;
+  }
+
+  .sig-text {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .book-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .book-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .badge-difficulty {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.18rem 0.52rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .book-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-primary);
+    margin-left: auto;
+  }
+
+  .book-link:hover {
+    text-decoration: underline;
+  }
+</style>
