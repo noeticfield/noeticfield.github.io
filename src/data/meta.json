@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-19T10:23:15.065Z",
-  "articleCount": 113,
-  "videoCount": 33,
+  "lastUpdated": "2026-12-20T11:28:32.742Z",
+  "articleCount": 114,
+  "videoCount": 34,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -13,7 +13,7 @@
     },
     "OpenAlex": {
       "ok": true,
-      "fetched": 24
+      "fetched": 23
     },
     "YouTube": {
       "ok": true,

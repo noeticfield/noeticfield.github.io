@@ -236,6 +236,22 @@
     ]
   },
   {
+    "id": "openalex:W7253035626",
+    "doi": "10.36348/jaep.2026.v10i12.003",
+    "title": "Near-Death, Out-of-Body, and Reincarnation Research: A Literature Review. Part I",
+    "authors": "Juan S. Gómez-Jeria",
+    "journal": "Journal of Advances in Education and Philosophy",
+    "publishedAt": "2026-12-10",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.36348/jaep.2026.v10i12.003",
+    "pdfUrl": "https://saudijournals.com/media/articles/JAEP_1012_614-675c.pdf",
+    "openAccess": true,
+    "abstract": "Fifty-eight papers, articles, letters to the editor, comments and guest editorials, dealing with so-called near-death experiences (NDEs), out-of-body experiences and lucid dreams have been analysed from a scientific perspective. The reader will be able to judge which contain contributions from…",
+    "topics": [
+      "NDE"
+    ]
+  },
+  {
     "id": "openalex:W7250132485",
     "doi": "10.5281/zenodo.24992276",
     "title": "Consciousness– Universal Phase Coupling (Global), and Localized Biological Manifestation",
@@ -394,8 +410,8 @@
     "publishedAt": "2026-12-01",
     "source": "PubMed",
     "url": "https://pubmed.ncbi.nlm.nih.gov/43210427/",
-    "pdfUrl": null,
-    "openAccess": false,
+    "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13884237/pdf/",
+    "openAccess": true,
     "abstract": "Episodes of unexpected lucidity, often termed terminal lucidity, paradoxical lucidity, or lucid episodes, have been reported in individuals with severe dementia and in those near the end of life. These events remain poorly understood and raise important clinical and ethical questions. The objective…",
     "topics": [
       "NDE"
@@ -412,7 +428,7 @@
     "url": "https://doi.org/10.1002/alz71968_003992",
     "pdfUrl": "https://doi.org/10.1002/alz71968_003992",
     "openAccess": true,
-    "abstract": "Background Episodes of unexpected lucidity, often termed terminal lucidity, paradoxical lucidity, or lucid episodes, have been reported in individuals with severe dementia and in those near the end of life. These events remain poorly understood and raise important clinical and ethical questions.…",
+    "abstract": "BACKGROUND: Episodes of unexpected lucidity, often termed terminal lucidity, paradoxical lucidity, or lucid episodes, have been reported in individuals with severe dementia and in those near the end of life. These events remain poorly understood and raise important clinical and ethical questions.…",
     "topics": [
       "NDE"
     ]
