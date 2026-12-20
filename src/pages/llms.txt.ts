@@ -54,6 +54,8 @@ export const GET: APIRoute = ({ site }) => {
       `### ${book.title} (${book.volumeLabel}, ${book.pages} pages)`,
       `- Subtitle: ${book.subtitle}`,
       `- Author: ${author.name}`,
+      `- DOI: ${book.doiUrl}`,
+      `- Zenodo Record: ${book.zenodoUrl}`,
       `- Online Reader & Overview: ${origin}${book.readOnlineUrl}/`,
       `- Direct PDF Download (${book.fileSize}): ${origin}${book.downloadUrl}`,
       `- Summary: ${book.description}`,

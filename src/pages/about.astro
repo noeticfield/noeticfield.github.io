@@ -34,11 +34,18 @@ const bookSchemas = author.books.map((book) => ({
   name: book.title,
   alternativeHeadline: book.subtitle,
   description: book.description,
+  datePublished: String(book.publishedYear),
   numberOfPages: book.pages,
   inLanguage: 'en',
   isAccessibleForFree: true,
   url: `${siteOrigin}${book.readOnlineUrl}`,
   image: `${siteOrigin}${book.cover}`,
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'DOI',
+    value: book.doi,
+  },
+  sameAs: [book.doiUrl, book.zenodoUrl],
   author: { '@id': personId },
   encoding: {
     '@type': 'MediaObject',

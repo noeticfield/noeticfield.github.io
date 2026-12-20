@@ -60,7 +60,19 @@ import author from '../data/author.json';
             <p class="author-book-sub">{book.subtitle}</p>
             {(book.volumeLabel || book.pages) && (
               <p class="author-book-specs">
-                {book.volumeLabel}{book.pages ? ` · ${book.pages} pages` : ''}{book.fileSize ? ` · PDF (${book.fileSize})` : ''}
+                {book.volumeLabel}{book.pages ? ` · ${book.pages} pages` : ''}{book.fileSize ? ` · PDF (${book.fileSize})` : ''}{book.doi && (
+                  <>
+                    {' · '}
+                    <a
+                      href={book.doiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="doi-inline-link"
+                    >
+                      DOI: {book.doi} ↗
+                    </a>
+                  </>
+                )}
               </p>
             )}
             <p class="author-book-desc">{book.description}</p>
@@ -268,6 +280,15 @@ import author from '../data/author.json';
     font-size: 0.68rem;
     color: var(--text-muted);
     letter-spacing: 0.02em;
+  }
+
+  .doi-inline-link {
+    color: var(--text-secondary);
+    transition: color 180ms ease;
+  }
+
+  .doi-inline-link:hover {
+    color: var(--accent-primary);
   }
 
   .author-book-desc {

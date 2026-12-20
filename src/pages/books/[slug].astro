@@ -22,11 +22,18 @@ const bookSchema = {
   name: book.title,
   alternativeHeadline: book.subtitle,
   description: book.description,
+  datePublished: String(book.publishedYear),
   numberOfPages: book.pages,
   inLanguage: 'en',
   isAccessibleForFree: true,
   url: bookUrl,
   image: coverUrl,
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'DOI',
+    value: book.doi,
+  },
+  sameAs: [book.doiUrl, book.zenodoUrl],
   author: {
     '@type': 'Person',
     name: author.name,
@@ -105,6 +112,16 @@ const breadcrumbSchema = {
             <span class="badge-source">{book.pages} Pages</span>
             <span class="badge-source">PDF · {book.fileSize}</span>
             <span class="badge-source">Free Open Edition</span>
+            {book.doi && (
+              <a
+                href={book.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="badge-source badge-doi"
+              >
+                DOI: {book.doi} ↗
+              </a>
+            )}
           </div>
 
           <h1 class="book-hero-title">{book.title}</h1>
@@ -305,6 +322,15 @@ const breadcrumbSchema = {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 0.85rem;
+  }
+
+  .badge-doi {
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .badge-doi:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
   }
 
   .book-hero-title {
