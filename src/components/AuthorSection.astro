@@ -24,6 +24,16 @@ import author from '../data/author.json';
     <div class="author-bio-col">
       <div class="author-kicker-row">
         <span class="section-eyebrow" style="margin-bottom: 0;">Project Author &amp; Curator</span>
+        {author.orcid && (
+          <a
+            href={author.orcidUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="badge-source orcid-badge"
+          >
+            ORCID: {author.orcid} ↗
+          </a>
+        )}
       </div>
       <h2 id="author-heading" class="author-name">{author.name}</h2>
       <p class="author-role">{author.role}</p>
@@ -70,6 +80,18 @@ import author from '../data/author.json';
                       class="doi-inline-link"
                     >
                       DOI: {book.doi} ↗
+                    </a>
+                  </>
+                )}{book.openLibraryUrl && (
+                  <>
+                    {' · '}
+                    <a
+                      href={book.openLibraryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="doi-inline-link"
+                    >
+                      Open Library ↗
                     </a>
                   </>
                 )}
@@ -288,6 +310,15 @@ import author from '../data/author.json';
   }
 
   .doi-inline-link:hover {
+    color: var(--accent-primary);
+  }
+
+  .orcid-badge {
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .orcid-badge:hover {
+    border-color: var(--accent-primary);
     color: var(--accent-primary);
   }
 

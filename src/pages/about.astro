@@ -26,6 +26,12 @@ const personSchema = {
   description: author.bio,
   url: `${siteOrigin}/about/`,
   ...(author.photo ? { image: `${siteOrigin}${author.photo}` } : {}),
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'ORCID',
+    value: author.orcid,
+  },
+  sameAs: [author.orcidUrl],
 };
 
 const bookSchemas = author.books.map((book) => ({
@@ -45,7 +51,7 @@ const bookSchemas = author.books.map((book) => ({
     propertyID: 'DOI',
     value: book.doi,
   },
-  sameAs: [book.doiUrl, book.zenodoUrl],
+  sameAs: [book.doiUrl, book.zenodoUrl, book.openLibraryUrl].filter(Boolean),
   author: { '@id': personId },
   encoding: {
     '@type': 'MediaObject',

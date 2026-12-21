@@ -33,11 +33,12 @@ const bookSchema = {
     propertyID: 'DOI',
     value: book.doi,
   },
-  sameAs: [book.doiUrl, book.zenodoUrl],
+  sameAs: [book.doiUrl, book.zenodoUrl, book.openLibraryUrl].filter(Boolean),
   author: {
     '@type': 'Person',
     name: author.name,
     url: `${siteOrigin}/about/`,
+    sameAs: author.orcidUrl,
   },
   publisher: {
     '@type': 'Person',
@@ -120,6 +121,16 @@ const breadcrumbSchema = {
                 class="badge-source badge-doi"
               >
                 DOI: {book.doi} ↗
+              </a>
+            )}
+            {book.openLibraryUrl && (
+              <a
+                href={book.openLibraryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="badge-source badge-doi"
+              >
+                Open Library ↗
               </a>
             )}
           </div>
