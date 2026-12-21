@@ -1,5 +1,22 @@
 [
   {
+    "id": "openalex:W7253481298",
+    "doi": "10.5281/zenodo.25446135",
+    "title": "Beyond Solvay: Consciousness as Chronology Protection, the Observer in Superposition, and the Completion of Quantum Mechanics Without Local Hidden Variables",
+    "authors": "Robert Aaron Tseglin",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-20",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25446135",
+    "pdfUrl": "https://doi.org/10.5281/zenodo.25446135",
+    "openAccess": true,
+    "abstract": "In Honor and Loving Memory of Nate Levi Tseglin. Strictly scientific version. Proposes a falsifiable completion of quantum mechanics compatible with Bell and the 2022 Nobel Prize: collapse as chronology protection triggered by conscious integration, formalized as A_protected(h) = A(h) * exp[-lambda…",
+    "topics": [
+      "NDE",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
     "id": "openalex:W7233556898",
     "doi": "10.1177/00302228261518480",
     "title": "Near-Death Experiences and Near-death-like Experiences: A Comparative Synthesis and Implications for Their Interpretation",

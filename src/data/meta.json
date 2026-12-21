@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-20T11:28:32.742Z",
-  "articleCount": 114,
-  "videoCount": 34,
+  "lastUpdated": "2026-12-21T13:57:30.833Z",
+  "articleCount": 115,
+  "videoCount": 35,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -17,7 +17,7 @@
     },
     "YouTube": {
       "ok": true,
-      "fetched": 26,
+      "fetched": 27,
       "channels": [
         {
           "channel": "IANDS",
@@ -37,7 +37,7 @@
         {
           "channel": "New Thinking Allowed",
           "ok": true,
-          "count": 1
+          "count": 2
         },
         {
           "channel": "Theories of Everything",
