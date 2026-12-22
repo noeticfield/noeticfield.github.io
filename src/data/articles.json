@@ -1,5 +1,22 @@
 [
   {
+    "id": "openalex:W7253813916",
+    "doi": "10.59973/ipil.483",
+    "title": "From Connectome to Consciousness: Considerations of a Physical-Informational Nature",
+    "authors": "Rocco MORELLI",
+    "journal": "IPI Letters",
+    "publishedAt": "2026-12-21",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.59973/ipil.483",
+    "pdfUrl": "https://doi.org/10.59973/ipil.483",
+    "openAccess": true,
+    "abstract": "Recent breakthroughs in functional connectomics - culminating in the complete synaptic mapping of the adult fruit fly brain and its embodiment within a closed-loop virtual physics environment capable of generating naturalistic behavior without explicit behavioral programming or machine learning…",
+    "topics": [
+      "Quantum Mind",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
     "id": "openalex:W7253481298",
     "doi": "10.5281/zenodo.25446135",
     "title": "Beyond Solvay: Consciousness as Chronology Protection, the Observer in Superposition, and the Completion of Quantum Mechanics Without Local Hidden Variables",
@@ -13,6 +30,41 @@
     "abstract": "In Honor and Loving Memory of Nate Levi Tseglin. Strictly scientific version. Proposes a falsifiable completion of quantum mechanics compatible with Bell and the 2022 Nobel Prize: collapse as chronology protection triggered by conscious integration, formalized as A_protected(h) = A(h) * exp[-lambda…",
     "topics": [
       "NDE",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7253639377",
+    "doi": "10.14738/assrj.1312.12967",
+    "title": "Consciousness and Criminology: A Cultural Contribution from Hypnosis",
+    "authors": "Edoardo Casiglia, Erik Gadotti, Margherita Giacomello, Carlo Casiglia",
+    "journal": "Advances in Social Sciences Research Journal",
+    "publishedAt": "2026-12-20",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.14738/assrj.1312.12967",
+    "pdfUrl": "https://scholarpublishing.org/journals/index.php/ASSRJ/article/download/12967/12638",
+    "openAccess": true,
+    "abstract": "This paper explores the intricate evolutionary, historical, and physiological relationship between subjective consciousness and hypnosis. Drawing upon evolutionary theory and ancient mythology, the analysis traces the phylogenetic emergence of egoic consciousness in Homo sapiens, distinguishing it…",
+    "topics": [
+      "Non-Locality",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7253701811",
+    "doi": "10.5281/zenodo.25464448",
+    "title": "Consciousness Selection Theory: The Selection of Histories and the Selection of Lives — A Unified Mathematical, Physical, and Philosophical Framework for Consciousness Outside Time, Free Will, Reincarnation, and the Decision to Enter and Leave the World, with Three Pre-Registered Empirical Programs + Supplement Maximum",
+    "authors": "Robert Aaron Tseglin",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-20",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25464448",
+    "pdfUrl": "https://zenodo.org/records/25464449/files/Consciousness_Selection_Theory___Robert_Aaron_Tseglin.pdf",
+    "openAccess": true,
+    "abstract": "Consciousness Selection Theory (CST) is a unified, testable framework integrating philosophy, mathematics, physics, and empirical programs. CST claims:(1) Consciousness is fundamental, brain is filter;(2) Consciousness exists outside spacetime (C_out);(3) Consciousness selects histories via…",
+    "topics": [
+      "NDE",
+      "Non-Locality",
       "Neuroscience & Philosophy"
     ]
   },
