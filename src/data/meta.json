@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-22T13:19:08.746Z",
-  "articleCount": 118,
-  "videoCount": 38,
+  "lastUpdated": "2026-12-23T12:57:34.230Z",
+  "articleCount": 119,
+  "videoCount": 39,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -12,8 +12,8 @@
       "fetched": 26
     },
     "OpenAlex": {
-      "ok": true,
-      "fetched": 24
+      "ok": false,
+      "error": "HTTP 429 for https://api.openalex.org/works?search=%22orchestrated+objective+reduction%22+OR+%22quantum+consciousness%22&sort=publication_date%3Adesc&per-page=20&filter=type%3Aarticle%2Clanguage%3Aen"
     },
     "YouTube": {
       "ok": true,

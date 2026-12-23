@@ -1,5 +1,21 @@
 [
   {
+    "id": "arxiv:2612.37608",
+    "doi": null,
+    "title": "A witness of nonclassical information integration in artificial and living systems",
+    "authors": "Daniele Faccio",
+    "journal": "arXiv Preprint",
+    "publishedAt": "2026-12-22",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.37608",
+    "pdfUrl": "https://arxiv.org/pdf/2612.37608.pdf",
+    "openAccess": true,
+    "abstract": "A defining feature of many complex systems, from biological brains to artificial neural networks, is their ability to combine information distributed across their constituent parts into a coherent whole. Integrated information seeks to quantify this collective property. A fundamental question then…",
+    "topics": [
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
     "id": "openalex:W7253813916",
     "doi": "10.59973/ipil.483",
     "title": "From Connectome to Consciousness: Considerations of a Physical-Informational Nature",
