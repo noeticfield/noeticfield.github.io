@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-23T12:57:34.230Z",
+  "lastUpdated": "2026-12-24T13:03:06.829Z",
   "articleCount": 119,
-  "videoCount": 39,
+  "videoCount": 41,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -13,11 +13,11 @@
     },
     "OpenAlex": {
       "ok": false,
-      "error": "HTTP 429 for https://api.openalex.org/works?search=%22orchestrated+objective+reduction%22+OR+%22quantum+consciousness%22&sort=publication_date%3Adesc&per-page=20&filter=type%3Aarticle%2Clanguage%3Aen"
+      "error": "HTTP 429 for https://api.openalex.org/works?search=%22near-death+experience%22&sort=publication_date%3Adesc&per-page=20&filter=type%3Aarticle%2Clanguage%3Aen"
     },
     "YouTube": {
       "ok": true,
-      "fetched": 29,
+      "fetched": 31,
       "channels": [
         {
           "channel": "IANDS",
@@ -32,12 +32,12 @@
         {
           "channel": "Closer To Truth",
           "ok": true,
-          "count": 4
+          "count": 5
         },
         {
           "channel": "New Thinking Allowed",
           "ok": true,
-          "count": 2
+          "count": 3
         },
         {
           "channel": "Theories of Everything",
