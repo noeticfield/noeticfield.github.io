@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-25T12:55:02.298Z",
-  "articleCount": 119,
-  "videoCount": 42,
+  "lastUpdated": "2026-12-26T12:15:05.890Z",
+  "articleCount": 130,
+  "videoCount": 43,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -12,8 +12,8 @@
       "fetched": 26
     },
     "OpenAlex": {
-      "ok": false,
-      "error": "HTTP 429 for https://api.openalex.org/works?search=%22near-death+experience%22&sort=publication_date%3Adesc&per-page=20&filter=type%3Aarticle%2Clanguage%3Aen"
+      "ok": true,
+      "fetched": 25
     },
     "YouTube": {
       "ok": true,
