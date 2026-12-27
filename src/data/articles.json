@@ -1,5 +1,56 @@
 [
   {
+    "id": "openalex:W7254776311",
+    "doi": "10.5281/zenodo.25647036",
+    "title": "Moment Consciousness vs Quantum Consciousness: Time Consciousness as Accumulated Inscribed Moments",
+    "authors": "Khalid Masood",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-26",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25647036",
+    "pdfUrl": "https://doi.org/10.5281/zenodo.25647036",
+    "openAccess": true,
+    "abstract": "We reject quantum consciousness and propose Moment Consciousness — Time Consciousness. Quantum consciousness locates consciousness in quantum coherence in brain microtubules in space. We argue this is space-first and therefore cannot be fundamental if Time is first and Space is derived. We define…",
+    "topics": [
+      "NDE",
+      "Quantum Mind",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W4415275302",
+    "doi": "10.1016/j.shpsa.2026.102277",
+    "title": "Agency cannot be a purely quantum phenomenon",
+    "authors": "Emily Adlam, Kelvin J. McQueen, Mordecai Waegell",
+    "journal": "Studies in History and Philosophy of Science Part A",
+    "publishedAt": "2026-12-26",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.1016/j.shpsa.2026.102277",
+    "pdfUrl": "https://doi.org/10.1016/j.shpsa.2026.102277",
+    "openAccess": true,
+    "abstract": "What are the physical requirements for agency? We investigate whether a purely quantum system (one evolving unitarily in a coherent regime without decoherence or collapse) can satisfy three minimal conditions for agency: an agent must be able to create a world-model, use it to evaluate the likely…",
+    "topics": [
+      "Quantum Mind",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7254809366",
+    "doi": "10.5281/zenodo.25646393",
+    "title": "Consciousness or a Shared Memory? Observation, Collapse, and the Architecture of Discovery",
+    "authors": "Mathew R. Eckhardt, Gemini Google",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-26",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25646393",
+    "pdfUrl": "https://doi.org/10.5281/zenodo.25646393",
+    "openAccess": true,
+    "abstract": "This paper investigates a foundational question at the intersection of quantum mechanics, cognitive science, andinformation physics: Does individual consciousness generate physical observation and conceptual discoveryindependently from scratch, or does it operate as a localized query interface…",
+    "topics": [
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
     "id": "openalex:W7254474419",
     "doi": "10.5281/zenodo.25618535",
     "title": "Project Sovereign Genesis: Quantum Consciousness, Multi-Scale Sacred Geometry, and the Five Keys to Cosmic Stewardship",
@@ -47,6 +98,23 @@
     "openAccess": false,
     "abstract": "",
     "topics": [
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7254806179",
+    "doi": "10.5281/zenodo.25643179",
+    "title": "THE TIDAL TIMESCALE PROBLEM SOLVED BY ETHER DENSITY / THE JOURNEY THROUGH THE TUNNEL OF LIGHT",
+    "authors": "Delaja Schuppers",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-25",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25643179",
+    "pdfUrl": "https://zenodo.org/records/25643180/files/THE%20TIDAL%20TIMESCALE%20PROBLEM%20SOLVED%20NY%20ETHER%20DENSITY.pdf",
+    "openAccess": true,
+    "abstract": "This publication contains two different papers. The first contains a Python script in it. Be aware not to print if not necessary. THE TIDAL TIMESCALE PROBLEM SOLVED BY ETHER DENSITY Radial Kernel-to-Surface Stratification (\\(\\rho_{\\text{sat}} \\to \\rho_E\\)), Five-Face Open-Cube Measurement Topology…",
+    "topics": [
+      "NDE",
       "Neuroscience & Philosophy"
     ]
   },
