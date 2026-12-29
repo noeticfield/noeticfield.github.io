@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-28T15:19:30.851Z",
+  "lastUpdated": "2026-12-29T14:22:29.024Z",
   "articleCount": 134,
-  "videoCount": 43,
+  "videoCount": 45,
   "sources": {
     "PubMed": {
       "ok": true,
-      "fetched": 52
+      "fetched": 51
     },
     "arXiv": {
       "ok": true,
@@ -32,12 +32,12 @@
         {
           "channel": "Closer To Truth",
           "ok": true,
-          "count": 5
+          "count": 4
         },
         {
           "channel": "New Thinking Allowed",
           "ok": true,
-          "count": 3
+          "count": 4
         },
         {
           "channel": "Theories of Everything",
