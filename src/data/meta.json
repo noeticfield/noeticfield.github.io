@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-30T13:30:00.644Z",
-  "articleCount": 137,
-  "videoCount": 47,
+  "lastUpdated": "2026-12-31T13:45:56.456Z",
+  "articleCount": 139,
+  "videoCount": 50,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -13,16 +13,16 @@
     },
     "OpenAlex": {
       "ok": true,
-      "fetched": 28
+      "fetched": 24
     },
     "YouTube": {
       "ok": true,
-      "fetched": 30,
+      "fetched": 32,
       "channels": [
         {
           "channel": "IANDS",
           "ok": true,
-          "count": 8
+          "count": 9
         },
         {
           "channel": "Essentia Foundation",
@@ -37,7 +37,7 @@
         {
           "channel": "New Thinking Allowed",
           "ok": true,
-          "count": 4
+          "count": 5
         },
         {
           "channel": "Theories of Everything",

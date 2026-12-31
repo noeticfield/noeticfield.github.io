@@ -1,5 +1,22 @@
 [
   {
+    "id": "openalex:W7255217218",
+    "doi": "10.5281/zenodo.25799123",
+    "title": "Freedom Where There Is No Cause: A Reversal Theory of Free Will, Determinism, and Analogical Vindication",
+    "authors": "Robert Aaron Tseglin",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-30",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25799123",
+    "pdfUrl": "https://doi.org/10.5281/zenodo.25799123",
+    "openAccess": true,
+    "abstract": "In Living Memory of Nate Levi Tseglin - Time Is Not A Wall, Time Is A Connection The soul is like a person clicking a button on a computer and playing a movie - the movie is predetermined, the soul just decided which movie we would watch, and which character to be in it. How can a person be…",
+    "topics": [
+      "Quantum Mind",
+      "Non-Locality"
+    ]
+  },
+  {
     "id": "openalex:W7255064221",
     "doi": "10.5281/zenodo.25768833",
     "title": "One Mega Paper - All Papers Combined - Single File - Unprecedented CVA-DTC Mundane Test for Consciousness When Brain Activity Is Below Detection Threshold B<delta - With E[C] Fix, Three Levels, Paper 3 Superdeterminism Converse, Block, Ocean, and Adversarial Pre-Registered Protocol",
@@ -197,6 +214,24 @@
     "abstract": "This paper presents a formal extension of the Nothon Hypothesis to the problem of death. Standard physics assumes that death is termination: biological dissolution ends consciousness, memory, and identity. This assumption rests on a second assumption — that information is stored in Space, in…",
     "topics": [
       "NDE",
+      "Non-Locality",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
+    "id": "openalex:W7255192788",
+    "doi": "10.33263/lianbs154.112",
+    "title": "Quantum Biology in Living Systems: Tunneling Effect and Aging with Thermodynamics and Consciousness",
+    "authors": "Majid Monajjemi, Fatemeh Mollaamin, Rezvan Rezaeızadeh, Ilknur Şahin et al.",
+    "journal": "Letters in Applied NanoBioScience",
+    "publishedAt": "2026-12-23",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.33263/lianbs154.112",
+    "pdfUrl": "https://nanobioletters.com/wp-content/lianbs/2026/12/LIANBS154.112.pdf",
+    "openAccess": true,
+    "abstract": "The interdisciplinary field of quantum biology has recently gained prominence in the life sciences due to the exploration of quantum mechanics in biological systems. Quantum biology studies phenomena at the atomic and molecular level, such as coherence, tunneling, entanglement, and spin-spin…",
+    "topics": [
+      "Quantum Mind",
       "Non-Locality",
       "Neuroscience & Philosophy"
     ]
