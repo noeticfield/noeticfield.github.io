@@ -1,5 +1,22 @@
 [
   {
+    "id": "openalex:W7255420067",
+    "doi": "10.5281/zenodo.25836594",
+    "title": "Defining Consciousness Through the Universe",
+    "authors": "Christopher Macachor",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-31",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25836594",
+    "pdfUrl": "https://doi.org/10.5281/zenodo.25836594",
+    "openAccess": true,
+    "abstract": "**Author:** Christopher Macachor **Research Organization:** Macachor Scalar Research **ORCID:** [0009-0008-0100-2856](https://orcid.org/0009-0008-0100-2856) **Email:** info@macachor.org **Website:** https://websiteportal.macachor.org **License:** Creative Commons Attribution 4.0 International (CC…",
+    "topics": [
+      "NDE",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
     "id": "openalex:W7255217218",
     "doi": "10.5281/zenodo.25799123",
     "title": "Freedom Where There Is No Cause: A Reversal Theory of Free Will, Determinism, and Analogical Vindication",

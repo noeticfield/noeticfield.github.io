@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-31T13:45:56.456Z",
-  "articleCount": 139,
-  "videoCount": 50,
+  "lastUpdated": "2027-01-01T14:19:51.937Z",
+  "articleCount": 140,
+  "videoCount": 51,
   "sources": {
     "PubMed": {
       "ok": true,
@@ -13,11 +13,11 @@
     },
     "OpenAlex": {
       "ok": true,
-      "fetched": 24
+      "fetched": 23
     },
     "YouTube": {
       "ok": true,
-      "fetched": 32,
+      "fetched": 33,
       "channels": [
         {
           "channel": "IANDS",
@@ -32,7 +32,7 @@
         {
           "channel": "Closer To Truth",
           "ok": true,
-          "count": 3
+          "count": 4
         },
         {
           "channel": "New Thinking Allowed",
