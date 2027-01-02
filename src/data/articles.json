@@ -17,6 +17,23 @@
     ]
   },
   {
+    "id": "openalex:W7255786768",
+    "doi": "10.5281/zenodo.25850936",
+    "title": "Tseglin Synthesis - 24 Branches: Superdeterminism, $R_E$ / $R_H$, and the Measure Calculus",
+    "authors": "Robert Aaron Tseglin",
+    "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+    "publishedAt": "2026-12-31",
+    "source": "OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.25850936",
+    "pdfUrl": "https://zenodo.org/records/25850937/files/Tseglin_Ultimate_Uncondensed_Record___Paper_2.pdf",
+    "openAccess": true,
+    "abstract": "The Tseglin Synthesis proposes a two-realm framework for quantum mechanics and consciousness: $R_E$, the Einstein Realm, which is causal, time-dependent, and determined, with freedom $\\mathcal{F}_{R_E}=0$; and $R_H$, the Heaven Realm, which is timeless, acausal, and free, with freedom…",
+    "topics": [
+      "Non-Locality",
+      "Neuroscience & Philosophy"
+    ]
+  },
+  {
     "id": "openalex:W7255217218",
     "doi": "10.5281/zenodo.25799123",
     "title": "Freedom Where There Is No Cause: A Reversal Theory of Free Will, Determinism, and Analogical Vindication",
